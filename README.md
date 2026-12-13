@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Учет выездов — РЕМАТЕХ-ГРУПП</title>
   <script src="https://st.max.ru/js/max-web-app.js"></script>
   <style>
@@ -16,10 +16,10 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
-      --radius: 14px;
+      --radius: 12px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -27,15 +27,23 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
-      padding: 12px 12px 44px;
-      line-height: 1.4;
+      line-height: 1.35;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding: 10px 10px calc(24px + env(safe-area-inset-bottom));
     }
 
     .container {
-      max-width: 520px;
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
     }
 
@@ -43,23 +51,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
-      padding: 4px 2px;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 2px;
     }
 
     .header h1 {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .badge {
       font-size: 11px;
       font-weight: 600;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 20px;
       background: #e2e8f0;
       color: #334155;
+      flex-shrink: 0;
     }
 
     .badge.max-active {
@@ -69,17 +82,17 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .stat-card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 10px 12px;
+      padding: 9px 10px;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      min-width: 0;
     }
 
     .stat-card.salary {
@@ -93,41 +106,50 @@
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stat-value {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stat-card.salary .stat-value { color: var(--primary); }
     .stat-card.perdiem .stat-value { color: var(--accent); }
 
     .stat-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 12px;
       border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 10px;
+      width: 100%;
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       color: var(--text);
       display: flex;
       justify-content: space-between;
@@ -135,64 +157,84 @@
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      min-width: 0;
     }
 
     label {
       display: block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: #334155;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     select, input[type="date"], input[type="number"], input[type="text"] {
+      display: block;
       width: 100%;
-      padding: 10px 12px;
-      font-size: 15px;
+      max-width: 100%;
+      min-width: 0;
+      height: 40px;
+      padding: 0 10px;
+      font-size: 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #fff;
       color: var(--text);
       outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      padding-right: 26px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      text-overflow: ellipsis;
+    }
+
+    input[type="date"] {
+      padding-right: 6px;
     }
 
     select:focus, input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
+      box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.14);
     }
 
     .row-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
 
     .splice-row {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .toggles-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 6px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 4px;
     }
 
     .toggle-btn {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding: 10px;
+      padding: 8px 9px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s ease;
+      min-width: 0;
+      width: 100%;
     }
 
     .toggle-btn.active {
@@ -201,9 +243,10 @@
     }
 
     .toggle-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.2;
     }
 
     .toggle-btn.active .toggle-title {
@@ -211,7 +254,7 @@
     }
 
     .toggle-price {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -219,42 +262,42 @@
     .live-calc {
       background: #f8fafc;
       border: 1px dashed #94a3b8;
-      border-radius: 12px;
-      padding: 12px;
-      margin: 14px 0;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0;
     }
 
     .calc-line {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 4px;
+      font-size: 12px;
+      margin-bottom: 3px;
       color: #475569;
     }
 
     .calc-total {
       display: flex;
       justify-content: space-between;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--primary);
       border-top: 1px solid #cbd5e1;
-      padding-top: 8px;
-      margin-top: 6px;
+      padding-top: 6px;
+      margin-top: 5px;
     }
 
     .calc-perdiem {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--accent);
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .btn-submit {
       width: 100%;
-      padding: 14px;
+      height: 46px;
       background: var(--primary);
       color: #fff;
       font-size: 15px;
@@ -272,18 +315,24 @@
 
     .history-item {
       border-bottom: 1px solid #e2e8f0;
-      padding: 10px 0;
+      padding: 8px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .history-item:last-child {
       border-bottom: none;
     }
 
+    .h-info {
+      min-width: 0;
+      flex: 1;
+    }
+
     .h-date {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -291,20 +340,22 @@
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
+      word-break: break-word;
     }
 
     .h-sum {
       text-align: right;
+      flex-shrink: 0;
     }
 
     .h-zp {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--primary);
     }
 
     .h-sut {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--accent);
     }
@@ -325,7 +376,7 @@
       transform: translateX(-50%);
       background: #0f172a;
       color: #fff;
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 24px;
       font-size: 13px;
       font-weight: 600;
@@ -333,7 +384,8 @@
       display: none;
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       text-align: center;
-      max-width: 90%;
+      width: max-content;
+      max-width: 90vw;
     }
   </style>
 </head>
@@ -377,7 +429,7 @@
           <input type="number" id="kmInput" placeholder="0" min="0" inputmode="numeric" />
         </div>
         <div class="form-group">
-          <label for="extraInput">Прочие доплаты (₽)</label>
+          <label for="extraInput">Доплаты (₽)</label>
           <input type="number" id="extraInput" placeholder="0" min="0" inputmode="numeric" />
         </div>
       </div>
@@ -388,7 +440,7 @@
       </div>
 
       <div class="form-group">
-        <label>Условия и надбавки (нажмите для выбора)</label>
+        <label>Условия и надбавки</label>
         <div class="toggles-grid">
           <button type="button" class="toggle-btn" data-key="pereklad" data-price="1500">
             <span class="toggle-title">Переклад</span>
@@ -450,9 +502,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // ПОДКЛЮЧЕНИЕ К GOOGLE ТАБЛИЦЕ (ССЫЛКА УЖЕ ВШИТА)
-    // =========================================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8kszA6mBFlA_1UpmRSBczVjkE8PWGBJ2dO5YqJ_w9dYrkmyyO2xXt0zSo6nBREYfK/exec";
 
     const EMPLOYEES = [
@@ -548,14 +597,14 @@
         widths.forEach(w => {
           const o = document.createElement("option");
           o.value = w;
-          o.textContent = w ? `Ширина ${w} мм (${SPLICE_PRICES[w].toLocaleString("ru-RU")} ₽)` : `Позиция ${i}: не выбрано`;
+          o.textContent = w ? `${w} мм (${SPLICE_PRICES[w].toLocaleString("ru-RU")} ₽)` : `Лента ${i}: нет`;
           sel.appendChild(o);
         });
 
         const qty = document.createElement("input");
         qty.type = "number";
         qty.id = `q${i}`;
-        qty.placeholder = "Кол-во";
+        qty.placeholder = "Шт.";
         qty.min = "0";
         qty.inputMode = "numeric";
 
@@ -807,7 +856,7 @@
 
         return `
           <div class="history-item">
-            <div>
+            <div class="h-info">
               <div class="h-date">${t.date}</div>
               <div class="h-desc">${sub}</div>
             </div>
