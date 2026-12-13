@@ -15,6 +15,8 @@
       --accent-light: #f0fdfa;
       --admin: #7e22ce;
       --admin-light: #faf5ff;
+      --director: #b45309;
+      --director-light: #fffbeb;
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
@@ -101,6 +103,11 @@
       border-color: #d8b4fe;
     }
 
+    .user-bar.director-bar {
+      background: var(--director-light);
+      border-color: #fde68a;
+    }
+
     .user-name {
       font-size: 14px;
       font-weight: 700;
@@ -111,6 +118,10 @@
       color: var(--admin);
     }
 
+    .user-bar.director-bar .user-name {
+      color: var(--director);
+    }
+
     .user-sub {
       font-size: 11px;
       color: #16a34a;
@@ -119,6 +130,10 @@
 
     .user-bar.admin-bar .user-sub {
       color: #6b21a8;
+    }
+
+    .user-bar.director-bar .user-sub {
+      color: #92400e;
     }
 
     .btn-logout {
@@ -622,7 +637,8 @@
         </div>
       </div>
 
-      <div class="card">
+      <!-- КАРТОЧКА ВВОДА ВЫЕЗДА (СКРЫТА ДЛЯ ДИРЕКТОРА 7777) -->
+      <div class="card" id="entryFormCard">
         <div class="card-title" id="formCardTitle">Записать мой выезд</div>
 
         <!-- ВЫБОР СОТРУДНИКА (ТОЛЬКО ДЛЯ АДМИНА 0102) -->
@@ -723,7 +739,7 @@
           <button type="button" class="btn-refresh" id="refreshBtn">Обновить</button>
         </div>
 
-        <!-- ФИЛЬТР ПО СОТРУДНИКУ ДЛЯ АДМИНА -->
+        <!-- ФИЛЬТР ПО СОТРУДНИКУ ДЛЯ АДМИНА И ДИРЕКТОРА -->
         <div class="admin-filter hidden" id="adminFilterWrap">
           <select id="adminFilterEmp">
             <option value="ALL">Все сотрудники бригады</option>
@@ -1006,15 +1022,25 @@
 
     function configureRoleUI() {
       const isAdmin = currentRole === "admin";
+      const isDirector = currentRole === "director";
+      const canSeeAll = isAdmin || isDirector;
+
       const userBar = document.getElementById("userBar");
-      userBar.classList.toggle("admin-bar", isAdmin);
+      userBar.classList.remove("admin-bar", "director-bar");
+      if (isAdmin) userBar.classList.add("admin-bar");
+      if (isDirector) userBar.classList.add("director-bar");
 
       document.getElementById("currentEmployeeName").textContent = currentEmployee;
-      document.getElementById("userSubTitle").textContent = isAdmin
-        ? "Режим администратора (все выезды бригады)"
-        : "Персональный доступ подтвержден";
 
-      document.getElementById("statSalaryLabel").textContent = isAdmin
+      if (isDirector) {
+        document.getElementById("userSubTitle").textContent = "Режим директора (только просмотр всех списков)";
+      } else if (isAdmin) {
+        document.getElementById("userSubTitle").textContent = "Режим администратора (все выезды бригады)";
+      } else {
+        document.getElementById("userSubTitle").textContent = "Персональный доступ подтвержден";
+      }
+
+      document.getElementById("statSalaryLabel").textContent = canSeeAll
         ? "Общая ЗП (месяц)"
         : "Моя ЗП (месяц)";
 
@@ -1022,13 +1048,14 @@
         ? "Добавить выезд за сотрудника"
         : "Записать мой выезд";
 
-      document.getElementById("tableCardTitle").textContent = isAdmin
+      document.getElementById("tableCardTitle").textContent = canSeeAll
         ? "Все выезды бригады"
         : "Моя таблица выездов";
 
+      document.getElementById("entryFormCard").classList.toggle("hidden", isDirector);
       document.getElementById("adminEmpSelectGroup").classList.toggle("hidden", !isAdmin);
-      document.getElementById("adminFilterWrap").classList.toggle("hidden", !isAdmin);
-      document.getElementById("thEmpCol").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminFilterWrap").classList.toggle("hidden", !canSeeAll);
+      document.getElementById("thEmpCol").classList.toggle("hidden", !canSeeAll);
     }
 
     async function handleLogin() {
@@ -1090,10 +1117,10 @@
     }
 
     function renderPersonalTable(allTrips) {
-      const isAdmin = currentRole === "admin";
-      const filterEmp = isAdmin ? document.getElementById("adminFilterEmp").value : "ALL";
+      const canSeeAll = currentRole === "admin" || currentRole === "director";
+      const filterEmp = canSeeAll ? document.getElementById("adminFilterEmp").value : "ALL";
 
-      const visibleTrips = (isAdmin && filterEmp !== "ALL")
+      const visibleTrips = (canSeeAll && filterEmp !== "ALL")
         ? allTrips.filter(t => t.employee === filterEmp)
         : allTrips;
 
@@ -1120,7 +1147,7 @@
       document.getElementById("statKm").textContent = `Пробег: ${sumKm} км`;
 
       const tbody = document.getElementById("personalTableBody");
-      const colSpan = isAdmin ? 5 : 4;
+      const colSpan = canSeeAll ? 5 : 4;
       if (visibleTrips.length === 0) {
         tbody.innerHTML = `<tr><td colspan="${colSpan}" style="color:#64748b; text-align:center; padding:14px;">Записей пока нет</td></tr>`;
         return;
@@ -1141,7 +1168,7 @@
         return `
           <tr>
             <td style="white-space:nowrap; font-weight:600;">${t.date}</td>
-            ${isAdmin ? `<td style="font-weight:700; color:#1e293b;">${t.employee || "—"}</td>` : ""}
+            ${canSeeAll ? `<td style="font-weight:700; color:#1e293b;">${t.employee || "—"}</td>` : ""}
             <td>${t.km} км<br><span style="color:#64748b; font-size:11px;">Стыков: ${t.splicesCount}</span></td>
             <td style="color:#475569; font-size:11px;">${conds.length ? conds.join(", ") : "—"}${photoBadge}</td>
             <td class="td-num">
@@ -1215,6 +1242,11 @@
     }
 
     async function handleSave() {
+      if (currentRole === "director") {
+        showToast("В режиме директора редактирование запрещено");
+        return;
+      }
+
       const isAdmin = currentRole === "admin";
       const targetEmp = isAdmin ? document.getElementById("adminEmpSelect").value : currentEmployee;
 
