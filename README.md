@@ -1,40 +1,42 @@
-[index.html](https://github.com/user-attachments/files/36264910/index.html)
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Учет выездов — РЕМАТЕХ-ГРУПП</title>
-  <!-- Официальная библиотека MAX Bridge -->
   <script src="https://st.max.ru/js/max-web-app.js"></script>
   <style>
     :root {
-      --bg: #f3f5f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --primary: #2f5597;
-      --primary-dark: #1f3c70;
-      --teal: #2b7a78;
-      --text: #1a1f2c;
+      --primary: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --text: #0f172a;
       --muted: #64748b;
-      --border: #dce3ec;
-      --accent-bg: #edf2f8;
-      --success: #16a34a;
-      --danger: #dc2626;
+      --border: #cbd5e1;
       --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      margin: 0;
-      padding: 12px 12px 96px 12px;
       background-color: var(--bg);
       color: var(--text);
-      font-size: 15px;
+      padding: 12px 12px 44px;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
     }
 
     .header {
@@ -42,109 +44,122 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      padding: 4px 2px;
     }
 
     .header h1 {
       font-size: 18px;
-      margin: 0;
-      color: var(--primary-dark);
+      font-weight: 700;
+      color: var(--primary);
     }
 
     .badge {
-      font-size: 12px;
-      background: var(--accent-bg);
-      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
       padding: 4px 10px;
       border-radius: 20px;
-      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
     }
 
-    .kpi-grid {
+    .badge.max-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .kpi-card {
+    .stat-card {
       background: var(--card);
       border-radius: var(--radius);
       padding: 10px 12px;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
 
-    .kpi-card.highlight {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .stat-card.salary {
+      background: var(--primary-light);
+      border-color: #bfdbfe;
     }
 
-    .kpi-card.teal {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
+    .stat-card.perdiem {
+      background: var(--accent-light);
+      border-color: #99f6e4;
     }
 
-    .kpi-label {
+    .stat-label {
       font-size: 11px;
-      opacity: 0.85;
-      margin-bottom: 2px;
+      color: var(--muted);
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
 
-    .kpi-val {
+    .stat-value {
       font-size: 18px;
-      font-weight: 700;
+      font-weight: 800;
+      margin-top: 2px;
     }
 
-    .tabs {
-      display: flex;
-      background: #e2e8f0;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 12px;
-    }
+    .stat-card.salary .stat-value { color: var(--primary); }
+    .stat-card.perdiem .stat-value { color: var(--accent); }
 
-    .tab-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 9px;
+    .stat-sub {
+      font-size: 11px;
       color: var(--muted);
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--card);
-      color: var(--primary-dark);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
+      margin-top: 2px;
     }
 
     .card {
       background: var(--card);
       border-radius: var(--radius);
       padding: 14px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .card-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--primary-dark);
-      margin: 0 0 10px 0;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    select, input[type="date"], input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.12);
     }
 
     .row-2 {
@@ -153,468 +168,328 @@
       gap: 10px;
     }
 
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field:last-child {
-      margin-bottom: 0;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    select, input[type="number"], input[type="date"], input[type="text"] {
-      width: 100%;
-      height: 44px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 15px;
-      color: var(--text);
-      outline: none;
-    }
-
-    select:focus, input:focus {
-      border-color: var(--primary);
-    }
-
     .splice-row {
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr auto;
+      grid-template-columns: 1.5fr 1fr;
       gap: 8px;
-      align-items: center;
       margin-bottom: 8px;
-      background: #f8fafc;
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
     }
 
-    .btn-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      border: none;
-      background: #fee2e2;
-      color: var(--danger);
-      font-size: 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-add {
-      width: 100%;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px dashed var(--primary);
-      background: var(--accent-bg);
-      color: var(--primary-dark);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .toggle-grid {
+    .toggles-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+      margin-top: 6px;
     }
 
-    .toggle-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .toggle-item.checked {
-      border-color: var(--primary);
-      background: var(--accent-bg);
-    }
-
-    .toggle-info {
+    .toggle-btn {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
     }
 
-    .toggle-name {
+    .toggle-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .toggle-title {
       font-size: 13px;
       font-weight: 700;
+      color: var(--text);
+    }
+
+    .toggle-btn.active .toggle-title {
+      color: var(--primary);
     }
 
     .toggle-price {
       font-size: 11px;
       color: var(--muted);
+      margin-top: 2px;
     }
 
-    .toggle-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      color: transparent;
-    }
-
-    .toggle-item.checked .toggle-badge {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .preview-box {
-      background: var(--accent-bg);
+    .live-calc {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
       border-radius: 12px;
       padding: 12px;
-      border: 1px solid #cbd5e1;
+      margin: 14px 0;
     }
 
-    .preview-line {
+    .calc-line {
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      margin-bottom: 5px;
-      color: var(--muted);
+      margin-bottom: 4px;
+      color: #475569;
     }
 
-    .preview-total {
+    .calc-total {
       display: flex;
       justify-content: space-between;
       font-size: 16px;
-      font-weight: 700;
-      color: var(--primary-dark);
+      font-weight: 800;
+      color: var(--primary);
       border-top: 1px solid #cbd5e1;
       padding-top: 8px;
       margin-top: 6px;
     }
 
-    .preview-perdiem {
+    .calc-perdiem {
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      color: var(--teal);
-      margin-top: 6px;
-    }
-
-    .bottom-bar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--card);
-      padding: 10px 12px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
-      z-index: 100;
+      color: var(--accent);
+      margin-top: 4px;
     }
 
     .btn-submit {
-      flex: 1;
-      height: 48px;
-      border-radius: 12px;
-      border: none;
+      width: 100%;
+      padding: 14px;
       background: var(--primary);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
+      border: none;
+      border-radius: 12px;
       cursor: pointer;
+      box-shadow: 0 2px 6px rgba(30, 64, 175, 0.25);
     }
 
     .btn-submit:disabled {
       opacity: 0.6;
+      cursor: not-allowed;
     }
 
     .history-item {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .history-top {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 0;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .h-date {
+      font-size: 13px;
       font-weight: 700;
-      margin-bottom: 4px;
     }
 
-    .history-meta {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
-    .status-pill {
-      display: inline-block;
+    .h-desc {
       font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-top: 6px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .h-sum {
+      text-align: right;
+    }
+
+    .h-zp {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .h-sut {
+      font-size: 11px;
       font-weight: 600;
+      color: var(--accent);
     }
 
-    .status-ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-
-    .status-local {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .warn-banner {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #991b1b;
-      padding: 10px 12px;
-      border-radius: 12px;
+    .btn-clear {
+      background: none;
+      border: none;
+      color: #dc2626;
       font-size: 12px;
-      margin-bottom: 12px;
-      display: none;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .toast {
       position: fixed;
-      top: 14px;
-      left: 12px;
-      right: 12px;
-      background: #1e293b;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
       color: #fff;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 24px;
+      font-size: 13px;
       font-weight: 600;
-      text-align: center;
       z-index: 999;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-    }
-
-    .toast.show {
-      opacity: 1;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 90%;
     }
   </style>
 </head>
 <body>
-
-  <div id="toast" class="toast"></div>
-
-  <div class="header">
-    <h1>Учет выездов</h1>
-    <span class="badge" id="maxUserBadge">MAX Mini App</span>
-  </div>
-
-  <!-- Предупреждение, если не вставлена ссылка Google Apps Script -->
-  <div id="configWarning" class="warn-banner">
-    <strong>Внимание:</strong> Ссылка на Google Таблицу (<code>GOOGLE_SCRIPT_URL</code>) еще не указана в коде. Данные будут сохраняться только на телефоне до настройки ссылки.
-  </div>
-
-  <!-- Сводка за выбранный месяц -->
-  <div class="kpi-grid">
-    <div class="kpi-card highlight">
-      <div class="kpi-label">Зарплата за месяц</div>
-      <div class="kpi-val" id="kpiSalary">0 ₽</div>
+  <div class="container">
+    <div class="header">
+      <h1>Учет выездов</h1>
+      <span id="envBadge" class="badge">Веб-режим</span>
     </div>
-    <div class="kpi-card teal">
-      <div class="kpi-label">Суточные (&gt;299,99 км)</div>
-      <div class="kpi-val" id="kpiPerDiem">0 ₽</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Выездов / Пробег</div>
-      <div class="kpi-val" id="kpiTripsKm">0 / 0 км</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">Всего стыков</div>
-      <div class="kpi-val" id="kpiSplices">0 шт.</div>
-    </div>
-  </div>
 
-  <!-- Переключатель экранов -->
-  <div class="tabs">
-    <button type="button" class="tab-btn active" onclick="switchTab('form', this)">Новый выезд</button>
-    <button type="button" class="tab-btn" onclick="switchTab('history', this)">История (<span id="histCount">0</span>)</button>
-  </div>
-
-  <!-- ЭКРАН 1: ФОРМА ВВОДА ВЫЕЗДА -->
-  <div id="tab-form" class="section active">
-    <div class="card">
-      <div class="card-title">1. Сотрудник и маршрут</div>
-      <div class="field">
-        <label for="employeeSelect">Сотрудник</label>
-        <select id="employeeSelect" onchange="onEmployeeChange()">
-          <option value="Брякотин О.А.">Брякотин О.А.</option>
-          <option value="Васильев Е.Р.">Васильев Е.Р.</option>
-          <option value="Вовченко Н.С.">Вовченко Н.С.</option>
-          <option value="Карпов А.С.">Карпов А.С.</option>
-          <option value="Малышев П.А.">Малышев П.А.</option>
-          <option value="Мареев И.В.">Мареев И.В.</option>
-          <option value="Пузаков В.А.">Пузаков В.А.</option>
-          <option value="Солдатенко Н.Н.">Солдатенко Н.Н.</option>
-          <option value="Макушин Н.Н.">Макушин Н.Н.</option>
-        </select>
+    <div class="summary-grid">
+      <div class="stat-card salary">
+        <div class="stat-label">ЗП за месяц</div>
+        <div class="stat-value" id="statSalary">0 ₽</div>
+        <div class="stat-sub" id="statTrips">Выездов: 0 | Стыков: 0</div>
       </div>
+      <div class="stat-card perdiem">
+        <div class="stat-label">Суточные (&gt;299,99 км)</div>
+        <div class="stat-value" id="statPerDiem">0 ₽</div>
+        <div class="stat-sub" id="statKm">Пробег: 0 км</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Новый выезд</div>
+
       <div class="row-2">
-        <div class="field">
+        <div class="form-group">
+          <label for="employeeSelect">Сотрудник</label>
+          <select id="employeeSelect"></select>
+        </div>
+        <div class="form-group">
           <label for="tripDate">Дата выезда</label>
-          <input type="date" id="tripDate" onchange="recalc()" />
+          <input type="date" id="tripDate" />
         </div>
-        <div class="field">
+      </div>
+
+      <div class="row-2">
+        <div class="form-group">
           <label for="kmInput">Пробег (КМ)</label>
-          <input type="number" id="kmInput" inputmode="decimal" placeholder="0" min="0" step="1" oninput="recalc()" />
+          <input type="number" id="kmInput" placeholder="0" min="0" inputmode="numeric" />
         </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">2. Стыковка ленты (до 3 позиций)</div>
-      <div id="splicesContainer"></div>
-      <button type="button" class="btn-add" id="addSpliceBtn" onclick="addSpliceRow()">+ Добавить ширину стыка</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title">3. Условия и доплаты (+)</div>
-      <div class="toggle-grid">
-        <div class="toggle-item" id="tog-pereklad" onclick="toggleBonus('pereklad')">
-          <div class="toggle-info">
-            <span class="toggle-name">Переклад</span>
-            <span class="toggle-price">+1 500 ₽</span>
-          </div>
-          <div class="toggle-badge">+</div>
-        </div>
-        <div class="toggle-item" id="tog-night" onclick="toggleBonus('night')">
-          <div class="toggle-info">
-            <span class="toggle-name">Ночные</span>
-            <span class="toggle-price">+2 500 ₽</span>
-          </div>
-          <div class="toggle-badge">+</div>
-        </div>
-        <div class="toggle-item" id="tog-weekend" onclick="toggleBonus('weekend')">
-          <div class="toggle-info">
-            <span class="toggle-name">Выходной</span>
-            <span class="toggle-price">+2 500 ₽</span>
-          </div>
-          <div class="toggle-badge">+</div>
-        </div>
-        <div class="toggle-item" id="tog-dismantle" onclick="toggleBonus('dismantle')">
-          <div class="toggle-info">
-            <span class="toggle-name">Демонтаж ≤30м</span>
-            <span class="toggle-price">+3 500 ₽</span>
-          </div>
-          <div class="toggle-badge">+</div>
+        <div class="form-group">
+          <label for="extraInput">Прочие доплаты (₽)</label>
+          <input type="number" id="extraInput" placeholder="0" min="0" inputmode="numeric" />
         </div>
       </div>
 
-      <div class="row-2" style="margin-top: 10px;">
-        <div class="field">
-          <label for="extraPay">Прочие доплаты, ₽</label>
-          <input type="number" id="extraPay" inputmode="numeric" placeholder="0" min="0" oninput="recalc()" />
-        </div>
-        <div class="field">
-          <label for="noteInput">Объект / Заметка</label>
-          <input type="text" id="noteInput" placeholder="Например: ЛК №56" />
+      <div class="form-group">
+        <label>Стыковка ленты (ширина и кол-во)</label>
+        <div id="splicesContainer"></div>
+      </div>
+
+      <div class="form-group">
+        <label>Условия и надбавки (нажмите для выбора)</label>
+        <div class="toggles-grid">
+          <button type="button" class="toggle-btn" data-key="pereklad" data-price="1500">
+            <span class="toggle-title">Переклад</span>
+            <span class="toggle-price">+1 500 ₽ к стыку</span>
+          </button>
+          <button type="button" class="toggle-btn" data-key="night" data-price="2500">
+            <span class="toggle-title">Ночной выезд</span>
+            <span class="toggle-price">+2 500 ₽ к стыку</span>
+          </button>
+          <button type="button" class="toggle-btn" data-key="weekend" data-price="2500">
+            <span class="toggle-title">Выходной день</span>
+            <span class="toggle-price">+2 500 ₽ к стыку</span>
+          </button>
+          <button type="button" class="toggle-btn" data-key="dismantle" data-price="3500">
+            <span class="toggle-title">Демонтаж ≤ 30 м</span>
+            <span class="toggle-price">+3 500 ₽ к стыку</span>
+          </button>
         </div>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="card-title">Предварительный расчет</div>
-      <div class="preview-box">
-        <div class="preview-line">
-          <span>Оплата пути (<span id="prevRate">0</span> ₽/км):</span>
-          <strong id="prevPath">0 ₽</strong>
+      <div class="form-group">
+        <label for="noteInput">Объект / Примечание</label>
+        <input type="text" id="noteInput" placeholder="Например: Сегежа, ЛК №56" />
+      </div>
+
+      <div class="live-calc">
+        <div class="calc-line">
+          <span>Путь (<span id="calcKmRate">4</span> ₽/км):</span>
+          <strong id="calcPathSum">0 ₽</strong>
         </div>
-        <div class="preview-line">
-          <span>Стыки + надбавки (+):</span>
-          <strong id="prevSplices">0 ₽</strong>
+        <div class="calc-line">
+          <span>Стыки и надбавки:</span>
+          <strong id="calcSplicesSum">0 ₽</strong>
         </div>
-        <div class="preview-line">
-          <span>Прочие доплаты:</span>
-          <strong id="prevExtra">0 ₽</strong>
-        </div>
-        <div class="preview-total">
+        <div class="calc-total">
           <span>ИТОГО за выезд (ЗП):</span>
-          <span id="prevTotal">0 ₽</span>
+          <span id="calcTotalSalary">0 ₽</span>
         </div>
-        <div class="preview-perdiem">
-          <span>Суточные (&gt;299,99 км):</span>
-          <span id="prevPerDiem">0 ₽</span>
+        <div class="calc-perdiem">
+          <span>Суточные (отдельно):</span>
+          <span id="calcPerDiem">0 ₽</span>
         </div>
+      </div>
+
+      <button type="button" class="btn-submit" id="submitBtn">Сохранить и отправить</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Мои записи (локально)</span>
+        <button type="button" class="btn-clear" id="clearHistoryBtn">Очистить</button>
+      </div>
+      <div id="historyList">
+        <div class="h-desc">Записей пока нет</div>
       </div>
     </div>
   </div>
 
-  <!-- ЭКРАН 2: ИСТОРИЯ ВЫЕЗДОВ СОТРУДНИКА -->
-  <div id="tab-history" class="section">
-    <div id="historyList"></div>
-  </div>
-
-  <!-- НИЖНЯЯ ПАНЕЛЬ ДЕЙСТВИЯ -->
-  <div class="bottom-bar" id="bottomBar">
-    <button type="button" class="btn-submit" id="saveBtn" onclick="saveTrip()">Сохранить и отправить</button>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
     // =========================================================================
-    // НАСТРОЙКА: Вставьте сюда URL веб-приложения Google Apps Script
+    // ПОДКЛЮЧЕНИЕ К GOOGLE ТАБЛИЦЕ (ССЫЛКА УЖЕ ВШИТА)
     // =========================================================================
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/library/d/1QyjMOQM5mgTF9YqmrWpBBit6TVrDiCYojXqUrMR1iWiu2bMx5TWy8Eir/1";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8kszA6mBFlA_1UpmRSBczVjkE8PWGBJ2dO5YqJ_w9dYrkmyyO2xXt0zSo6nBREYfK/exec";
 
-    const SPLICE_RATES = {
-      500: 3000,
-      650: 3500,
-      800: 4000,
-      1000: 4500,
-      1200: 5000,
-      1400: 5500,
-      1600: 6000,
-      1800: 6500,
-      2000: 7000
+    const EMPLOYEES = [
+      "Брякотин О.А.",
+      "Васильев Е.Р.",
+      "Вовченко Н.С.",
+      "Карпов А.С.",
+      "Малышев П.А.",
+      "Мареев И.В.",
+      "Пузаков В.А.",
+      "Солдатенко Н.Н.",
+      "Макушин Н.Н."
+    ];
+
+    const SPLICE_PRICES = {
+      "": 0,
+      "500": 3000,
+      "650": 3500,
+      "800": 4000,
+      "1000": 4500,
+      "1200": 5000,
+      "1400": 5500,
+      "1600": 6000,
+      "1800": 6500,
+      "2000": 7000
     };
 
-    const BONUS_RATES = {
-      pereklad: 1500,
-      night: 2500,
-      weekend: 2500,
-      dismantle: 3500
-    };
-
-    const PER_DIEM_THRESHOLD = 299.99;
-    const PER_DIEM_AMOUNT = 1300;
-
-    let bonuses = {
+    const toggles = {
       pereklad: false,
       night: false,
       weekend: false,
       dismantle: false
     };
 
-    let splices = [
-      { width: 800, qty: 1 }
-    ];
+    let maxUserId = "";
+    let memoryStorage = {};
 
-    // Безопасная работа с localStorage (не падает в песочницах и приватном режиме)
-    const memoryStorage = {};
     function safeGetItem(key) {
       try {
         return window.localStorage.getItem(key);
@@ -622,6 +497,7 @@
         return memoryStorage[key] || null;
       }
     }
+
     function safeSetItem(key, val) {
       try {
         window.localStorage.setItem(key, val);
@@ -630,424 +506,321 @@
       }
     }
 
-    // Безопасная инициализация MAX Bridge
-    let maxUser = null;
-    function getMaxApp() {
-      try {
-        return window.WebApp || null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function initMaxBridge() {
-      const app = getMaxApp();
-      if (!app) return;
-      try {
-        if (typeof app.ready === "function") app.ready();
-        if (typeof app.expand === "function") app.expand();
-        if (app.initDataUnsafe && app.initDataUnsafe.user) {
-          maxUser = app.initDataUnsafe.user;
-          const fullName = [maxUser.last_name, maxUser.first_name].filter(Boolean).join(" ");
-          if (fullName) {
-            document.getElementById("maxUserBadge").textContent = fullName;
-            autoSelectEmployeeByLastName(maxUser.last_name);
-          }
-        }
-      } catch (e) {
-        console.warn("MAX Bridge init skipped:", e);
-      }
-    }
-
-    function autoSelectEmployeeByLastName(lastName) {
-      if (!lastName) return;
-      const select = document.getElementById("employeeSelect");
-      const cleanLast = lastName.trim().toLowerCase();
-      for (let i = 0; i < select.options.length; i++) {
-        if (select.options[i].value.toLowerCase().startsWith(cleanLast)) {
-          select.selectedIndex = i;
-          safeSetItem("remtekh_selected_emp", select.value);
-          break;
-        }
-      }
-    }
-
-    function triggerHaptic(type) {
-      const app = getMaxApp();
-      try {
-        if (app && app.HapticFeedback) {
-          if (type === "success") {
-            app.HapticFeedback.notificationOccurred("success");
-          } else {
-            app.HapticFeedback.impactOccurred(type || "light");
-          }
-        }
-      } catch (e) {}
-    }
-
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2600);
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 3200);
     }
 
-    function formatMoney(num) {
+    function formatRub(num) {
       return Math.round(num).toLocaleString("ru-RU") + " ₽";
     }
 
-    function getKmRate(km) {
-      if (km <= 0) return 0;
-      if (km < 300) return 4;
-      if (km < 600) return 6;
-      return 8;
-    }
+    function initApp() {
+      const empSelect = document.getElementById("employeeSelect");
+      EMPLOYEES.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        empSelect.appendChild(opt);
+      });
 
-    function renderSplices() {
-      const container = document.getElementById("splicesContainer");
-      container.innerHTML = "";
-      splices.forEach((item, idx) => {
+      const savedEmp = safeGetItem("remtekh_selected_emp");
+      if (savedEmp && EMPLOYEES.includes(savedEmp)) {
+        empSelect.value = savedEmp;
+      }
+
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, "0");
+      const dd = String(today.getDate()).padStart(2, "0");
+      document.getElementById("tripDate").value = `${yyyy}-${mm}-${dd}`;
+
+      const splicesContainer = document.getElementById("splicesContainer");
+      const widths = ["", "500", "650", "800", "1000", "1200", "1400", "1600", "1800", "2000"];
+      for (let i = 1; i <= 3; i++) {
         const row = document.createElement("div");
         row.className = "splice-row";
 
         const sel = document.createElement("select");
-        Object.keys(SPLICE_RATES).forEach(w => {
-          const opt = document.createElement("option");
-          opt.value = w;
-          opt.textContent = `${w} мм (${SPLICE_RATES[w].toLocaleString("ru-RU")} ₽)`;
-          if (Number(w) === Number(item.width)) opt.selected = true;
-          sel.appendChild(opt);
+        sel.id = `w${i}`;
+        widths.forEach(w => {
+          const o = document.createElement("option");
+          o.value = w;
+          o.textContent = w ? `Ширина ${w} мм (${SPLICE_PRICES[w].toLocaleString("ru-RU")} ₽)` : `Позиция ${i}: не выбрано`;
+          sel.appendChild(o);
         });
-        sel.onchange = (e) => {
-          splices[idx].width = Number(e.target.value);
-          recalc();
-        };
 
-        const qtyInp = document.createElement("input");
-        qtyInp.type = "number";
-        qtyInp.inputMode = "numeric";
-        qtyInp.min = 1;
-        qtyInp.max = 20;
-        qtyInp.value = item.qty;
-        qtyInp.placeholder = "Шт";
-        qtyInp.oninput = (e) => {
-          splices[idx].qty = Math.max(0, Number(e.target.value) || 0);
-          recalc();
-        };
+        const qty = document.createElement("input");
+        qty.type = "number";
+        qty.id = `q${i}`;
+        qty.placeholder = "Кол-во";
+        qty.min = "0";
+        qty.inputMode = "numeric";
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "btn-icon";
-        delBtn.textContent = "×";
-        delBtn.onclick = () => {
-          splices.splice(idx, 1);
-          triggerHaptic("light");
-          renderSplices();
-          recalc();
-        };
+        sel.addEventListener("change", () => {
+          if (sel.value && !qty.value) qty.value = "1";
+          if (!sel.value) qty.value = "";
+          recalculate();
+        });
+        qty.addEventListener("input", recalculate);
 
         row.appendChild(sel);
-        row.appendChild(qtyInp);
-        row.appendChild(delBtn);
-        container.appendChild(row);
+        row.appendChild(qty);
+        splicesContainer.appendChild(row);
+      }
+
+      document.querySelectorAll(".toggle-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.key;
+          toggles[key] = !toggles[key];
+          btn.classList.toggle("active", toggles[key]);
+          recalculate();
+        });
       });
 
-      document.getElementById("addSpliceBtn").style.display = splices.length >= 3 ? "none" : "block";
+      document.getElementById("kmInput").addEventListener("input", recalculate);
+      document.getElementById("extraInput").addEventListener("input", recalculate);
+      empSelect.addEventListener("change", () => {
+        safeSetItem("remtekh_selected_emp", empSelect.value);
+        renderHistory();
+      });
+
+      document.getElementById("submitBtn").addEventListener("click", handleSave);
+      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+        safeSetItem("remtekh_trips", "[]");
+        renderHistory();
+        showToast("Локальная история очищена");
+      });
+
+      try {
+        if (window.WebApp) {
+          window.WebApp.ready();
+          if (typeof window.WebApp.expand === "function") {
+            window.WebApp.expand();
+          }
+          const badge = document.getElementById("envBadge");
+          badge.textContent = "MAX Mini App";
+          badge.classList.add("max-active");
+
+          const user = window.WebApp.initDataUnsafe && window.WebApp.initDataUnsafe.user;
+          if (user) {
+            maxUserId = String(user.id || "");
+            const lastName = (user.last_name || "").trim().toLowerCase();
+            if (lastName) {
+              const matched = EMPLOYEES.find(e => e.toLowerCase().startsWith(lastName));
+              if (matched) {
+                empSelect.value = matched;
+                safeSetItem("remtekh_selected_emp", matched);
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      recalculate();
+      renderHistory();
     }
 
-    function addSpliceRow() {
-      if (splices.length >= 3) return;
-      splices.push({ width: 1000, qty: 1 });
-      triggerHaptic("light");
-      renderSplices();
-      recalc();
-    }
-
-    function toggleBonus(key) {
-      bonuses[key] = !bonuses[key];
-      const el = document.getElementById("tog-" + key);
-      if (bonuses[key]) {
-        el.classList.add("checked");
-      } else {
-        el.classList.remove("checked");
-      }
-      triggerHaptic("light");
-      recalc();
-    }
-
-    function calculateCurrent() {
+    function getCalculation() {
       const km = Math.max(0, Number(document.getElementById("kmInput").value) || 0);
-      const kmRate = getKmRate(km);
+      let kmRate = 4;
+      if (km >= 600) kmRate = 8;
+      else if (km >= 300) kmRate = 6;
+
       const pathSum = km * kmRate;
 
-      let splicesBaseSum = 0;
+      let baseSplices = 0;
       let totalSpliceCount = 0;
-      splices.forEach(s => {
-        const rate = SPLICE_RATES[s.width] || 0;
-        const q = Number(s.qty) || 0;
-        splicesBaseSum += rate * q;
-        totalSpliceCount += q;
-      });
+      const items = [];
 
-      let bonusesSum = 0;
-      if (bonuses.pereklad) bonusesSum += BONUS_RATES.pereklad;
-      if (bonuses.night) bonusesSum += BONUS_RATES.night;
-      if (bonuses.weekend) bonusesSum += BONUS_RATES.weekend;
-      if (bonuses.dismantle) bonusesSum += BONUS_RATES.dismantle;
+      for (let i = 1; i <= 3; i++) {
+        const w = document.getElementById(`w${i}`).value;
+        const q = Math.max(0, Number(document.getElementById(`q${i}`).value) || 0);
+        if (w && q > 0) {
+          baseSplices += (SPLICE_PRICES[w] || 0) * q;
+          totalSpliceCount += q;
+        }
+        items.push({ w, q: q > 0 ? q : "" });
+      }
 
-      const splicesTotalWithBonuses = splicesBaseSum + bonusesSum;
-      const extraPay = Math.max(0, Number(document.getElementById("extraPay").value) || 0);
-      const totalSalary = pathSum + splicesTotalWithBonuses + extraPay;
-      const perDiem = km > PER_DIEM_THRESHOLD ? PER_DIEM_AMOUNT : 0;
+      let bonuses = 0;
+      if (toggles.pereklad) bonuses += 1500;
+      if (toggles.night) bonuses += 2500;
+      if (toggles.weekend) bonuses += 2500;
+      if (toggles.dismantle) bonuses += 3500;
+
+      const splicesTotal = baseSplices + bonuses;
+      const extraPay = Math.max(0, Number(document.getElementById("extraInput").value) || 0);
+      const totalSalary = pathSum + splicesTotal + extraPay;
+      const perDiem = km > 299.99 ? 1300 : 0;
 
       return {
         km,
         kmRate,
         pathSum,
-        splicesTotalWithBonuses,
+        items,
         totalSpliceCount,
+        splicesTotal,
         extraPay,
         totalSalary,
         perDiem
       };
     }
 
-    function recalc() {
-      const calc = calculateCurrent();
-      document.getElementById("prevRate").textContent = calc.kmRate;
-      document.getElementById("prevPath").textContent = formatMoney(calc.pathSum);
-      document.getElementById("prevSplices").textContent = formatMoney(calc.splicesTotalWithBonuses);
-      document.getElementById("prevExtra").textContent = formatMoney(calc.extraPay);
-      document.getElementById("prevTotal").textContent = formatMoney(calc.totalSalary);
-      document.getElementById("prevPerDiem").textContent = formatMoney(calc.perDiem);
+    function recalculate() {
+      const c = getCalculation();
+      document.getElementById("calcKmRate").textContent = c.kmRate;
+      document.getElementById("calcPathSum").textContent = formatRub(c.pathSum);
+      document.getElementById("calcSplicesSum").textContent = formatRub(c.splicesTotal);
+      document.getElementById("calcTotalSalary").textContent = formatRub(c.totalSalary);
+      document.getElementById("calcPerDiem").textContent = formatRub(c.perDiem);
     }
 
-    function getStorageKey(emp) {
-      const d = new Date();
-      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-      return `remtekh_trips_${ym}_${emp}`;
+    function formatDisplayDate(isoDate) {
+      if (!isoDate || !isoDate.includes("-")) return isoDate;
+      const parts = isoDate.split("-");
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
     }
 
-    function loadHistory() {
+    async function handleSave() {
+      const btn = document.getElementById("submitBtn");
       const emp = document.getElementById("employeeSelect").value;
-      const raw = safeGetItem(getStorageKey(emp));
-      if (!raw) return [];
-      try {
-        return JSON.parse(raw);
-      } catch (e) {
-        return [];
-      }
-    }
+      const rawDate = document.getElementById("tripDate").value;
+      const formattedDate = formatDisplayDate(rawDate);
+      const note = document.getElementById("noteInput").value.trim();
+      const c = getCalculation();
 
-    function saveHistory(list) {
-      const emp = document.getElementById("employeeSelect").value;
-      safeSetItem(getStorageKey(emp), JSON.stringify(list));
-    }
-
-    function updateDashboard() {
-      const list = loadHistory();
-      let sumSalary = 0;
-      let sumPerDiem = 0;
-      let sumKm = 0;
-      let sumSplices = 0;
-
-      list.forEach(item => {
-        sumSalary += Number(item.totalSalary) || 0;
-        sumPerDiem += Number(item.perDiem) || 0;
-        sumKm += Number(item.km) || 0;
-        sumSplices += Number(item.totalSpliceCount) || 0;
-      });
-
-      document.getElementById("kpiSalary").textContent = formatMoney(sumSalary);
-      document.getElementById("kpiPerDiem").textContent = formatMoney(sumPerDiem);
-      document.getElementById("kpiTripsKm").textContent = `${list.length} / ${sumKm} км`;
-      document.getElementById("kpiSplices").textContent = `${sumSplices} шт.`;
-      document.getElementById("histCount").textContent = list.length;
-
-      renderHistoryList(list);
-    }
-
-    function renderHistoryList(list) {
-      const container = document.getElementById("historyList");
-      if (!list.length) {
-        container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">В этом месяце записей пока нет.</div>';
+      if (c.km === 0 && c.totalSpliceCount === 0 && c.extraPay === 0 && c.splicesTotal === 0) {
+        showToast("Заполните пробег, стыки или доплаты");
         return;
       }
 
-      container.innerHTML = "";
-      list.slice().reverse().forEach(item => {
-        const div = document.createElement("div");
-        div.className = "history-item";
-
-        const flags = [];
-        if (item.pereklad === "+") flags.push("Переклад");
-        if (item.night === "+") flags.push("Ночные");
-        if (item.weekend === "+") flags.push("Выходной");
-        if (item.dismantle === "+") flags.push("Демонтаж ≤30м");
-
-        const statusHtml = item.synced
-          ? '<span class="status-pill status-ok">✓ Отправлено в таблицу</span>'
-          : '<span class="status-pill status-local">Сохранено локально</span>';
-
-        div.innerHTML = `
-          <div class="history-top">
-            <span>${item.dateFormatted} • ${item.km} км</span>
-            <span style="color:var(--primary-dark)">${formatMoney(item.totalSalary)}</span>
-          </div>
-          <div class="history-meta">
-            Стыки: ${item.splicesSummary || "нет"} ${flags.length ? "• " + flags.join(", ") : ""}<br/>
-            ${item.perDiem > 0 ? "Суточные: <strong>" + formatMoney(item.perDiem) + "</strong> • " : ""}
-            ${item.note ? "Объект: " + item.note : ""}
-          </div>
-          ${statusHtml}
-        `;
-        container.appendChild(div);
-      });
-    }
-
-    async function saveTrip() {
-      const emp = document.getElementById("employeeSelect").value;
-      const dateVal = document.getElementById("tripDate").value;
-      if (!dateVal) {
-        showToast("Укажите дату выезда");
-        return;
-      }
-
-      const calc = calculateCurrent();
-      if (calc.km === 0 && calc.totalSpliceCount === 0 && calc.extraPay === 0) {
-        showToast("Заполните пробег или количество стыков");
-        return;
-      }
-
-      const btn = document.getElementById("saveBtn");
       btn.disabled = true;
-      btn.textContent = "Отправка...";
+      btn.textContent = "Отправка в таблицу...";
 
-      const parts = dateVal.split("-");
-      const dateFormatted = parts.length === 3 ? `${parts[2]}.${parts[1]}.${parts[0]}` : dateVal;
-
-      const s1 = splices[0] || { width: "", qty: "" };
-      const s2 = splices[1] || { width: "", qty: "" };
-      const s3 = splices[2] || { width: "", qty: "" };
-
-      const splicesSummary = splices
-        .filter(s => s.qty > 0)
-        .map(s => `${s.width}мм×${s.qty}`)
-        .join(", ");
-
-      const app = getMaxApp();
       const payload = {
-        date: dateFormatted,
+        date: formattedDate,
         employee: emp,
-        km: calc.km,
-        kmRate: calc.kmRate,
-        pathSum: calc.pathSum,
-        w1: s1.width, q1: s1.qty,
-        w2: s2.width, q2: s2.qty,
-        w3: s3.width, q3: s3.qty,
-        pereklad: bonuses.pereklad ? "+" : "",
-        night: bonuses.night ? "+" : "",
-        weekend: bonuses.weekend ? "+" : "",
-        dismantle: bonuses.dismantle ? "+" : "",
-        splicesTotal: calc.splicesTotalWithBonuses,
-        extraPay: calc.extraPay,
-        totalSalary: calc.totalSalary,
-        perDiem: calc.perDiem,
-        note: document.getElementById("noteInput").value.trim(),
-        maxUserId: maxUser ? String(maxUser.id) : "",
-        initData: app && app.initData ? app.initData : ""
+        km: c.km,
+        kmRate: c.kmRate,
+        pathSum: c.pathSum,
+        w1: c.items[0].w,
+        q1: c.items[0].q,
+        w2: c.items[1].w,
+        q2: c.items[1].q,
+        w3: c.items[2].w,
+        q3: c.items[2].q,
+        pereklad: toggles.pereklad ? "+" : "",
+        night: toggles.night ? "+" : "",
+        weekend: toggles.weekend ? "+" : "",
+        dismantle: toggles.dismantle ? "+" : "",
+        splicesTotal: c.splicesTotal,
+        extraPay: c.extraPay,
+        totalSalary: c.totalSalary,
+        perDiem: c.perDiem,
+        note: note,
+        maxUserId: maxUserId
       };
 
-      let synced = false;
-      const isUrlConfigured = GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.indexOf("https://script.google.com/") === 0;
-
-      if (isUrlConfigured) {
-        try {
-          await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-          synced = true;
-        } catch (err) {
-          console.error("Sync error:", err);
-        }
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        showToast("Выезд отправлен в Google Таблицу!");
+      } catch (err) {
+        showToast("Сохранено локально (ошибка сети)");
       }
 
-      const history = loadHistory();
-      history.push({
-        ...payload,
-        dateFormatted,
-        totalSpliceCount: calc.totalSpliceCount,
-        splicesSummary,
-        synced
-      });
-      saveHistory(history);
-
-      triggerHaptic("success");
-      showToast(synced ? "Выезд отправлен в таблицу!" : "Сохранено в историю (ссылка не задана)");
+      let trips = [];
+      try {
+        trips = JSON.parse(safeGetItem("remtekh_trips") || "[]");
+      } catch (e) {
+        trips = [];
+      }
+      trips.unshift(payload);
+      safeSetItem("remtekh_trips", JSON.stringify(trips));
 
       document.getElementById("kmInput").value = "";
-      document.getElementById("extraPay").value = "";
+      document.getElementById("extraInput").value = "";
       document.getElementById("noteInput").value = "";
-      splices = [{ width: 800, qty: 1 }];
-      bonuses = { pereklad: false, night: false, weekend: false, dismantle: false };
-      ["pereklad", "night", "weekend", "dismantle"].forEach(k => {
-        document.getElementById("tog-" + k).classList.remove("checked");
-      });
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`w${i}`).value = "";
+        document.getElementById(`q${i}`).value = "";
+      }
+      Object.keys(toggles).forEach(k => toggles[k] = false);
+      document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
 
-      renderSplices();
-      recalc();
-      updateDashboard();
+      recalculate();
+      renderHistory();
 
       btn.disabled = false;
       btn.textContent = "Сохранить и отправить";
     }
 
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btnEl.classList.add("active");
-
-      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-      document.getElementById("tab-" + tabName).classList.add("active");
-
-      document.getElementById("bottomBar").style.display = tabName === "form" ? "flex" : "none";
-      triggerHaptic("light");
-    }
-
-    function onEmployeeChange() {
+    function renderHistory() {
       const emp = document.getElementById("employeeSelect").value;
-      safeSetItem("remtekh_selected_emp", emp);
-      updateDashboard();
-    }
-
-    function bootstrap() {
-      const today = new Date().toISOString().split("T")[0];
-      const dateInp = document.getElementById("tripDate");
-      if (dateInp && !dateInp.value) dateInp.value = today;
-
-      const isUrlConfigured = GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.indexOf("https://script.google.com/") === 0;
-      if (!isUrlConfigured) {
-        document.getElementById("configWarning").style.display = "block";
+      let trips = [];
+      try {
+        trips = JSON.parse(safeGetItem("remtekh_trips") || "[]");
+      } catch (e) {
+        trips = [];
       }
 
-      const savedEmp = safeGetItem("remtekh_selected_emp");
-      if (savedEmp) {
-        document.getElementById("employeeSelect").value = savedEmp;
+      const myTrips = trips.filter(t => t.employee === emp);
+
+      let sumSalary = 0;
+      let sumPerDiem = 0;
+      let sumKm = 0;
+      let sumSplices = 0;
+
+      myTrips.forEach(t => {
+        sumSalary += Number(t.totalSalary) || 0;
+        sumPerDiem += Number(t.perDiem) || 0;
+        sumKm += Number(t.km) || 0;
+        sumSplices += (Number(t.q1) || 0) + (Number(t.q2) || 0) + (Number(t.q3) || 0);
+      });
+
+      document.getElementById("statSalary").textContent = formatRub(sumSalary);
+      document.getElementById("statPerDiem").textContent = formatRub(sumPerDiem);
+      document.getElementById("statTrips").textContent = `Выездов: ${myTrips.length} | Стыков: ${sumSplices}`;
+      document.getElementById("statKm").textContent = `Пробег: ${sumKm} км`;
+
+      const list = document.getElementById("historyList");
+      if (myTrips.length === 0) {
+        list.innerHTML = '<div class="h-desc">Записей пока нет</div>';
+        return;
       }
 
-      initMaxBridge();
-      renderSplices();
-      recalc();
-      updateDashboard();
+      list.innerHTML = myTrips.map(t => {
+        const flags = [];
+        if (t.pereklad === "+") flags.push("Переклад");
+        if (t.night === "+") flags.push("Ночь");
+        if (t.weekend === "+") flags.push("Выходной");
+        if (t.dismantle === "+") flags.push("Демонтаж ≤30м");
+        const qTotal = (Number(t.q1) || 0) + (Number(t.q2) || 0) + (Number(t.q3) || 0);
+        const sub = `${t.km} км • Стыков: ${qTotal}${flags.length ? " • " + flags.join(", ") : ""}${t.note ? " (" + t.note + ")" : ""}`;
+
+        return `
+          <div class="history-item">
+            <div>
+              <div class="h-date">${t.date}</div>
+              <div class="h-desc">${sub}</div>
+            </div>
+            <div class="h-sum">
+              <div class="h-zp">${formatRub(t.totalSalary)}</div>
+              ${t.perDiem > 0 ? `<div class="h-sut">+ суточные ${formatRub(t.perDiem)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", bootstrap);
-    } else {
-      bootstrap();
-    }
+    initApp();
   </script>
 </body>
 </html>
