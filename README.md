@@ -742,7 +742,7 @@
       const splicesTotal = baseSplices + bonuses;
       const extraPay = Math.max(0, Number(document.getElementById("extraInput").value) || 0);
       const totalSalary = pathSum + splicesTotal + extraPay;
-      const perDiem = km > 299.99 ? 1300 : 0;
+      const perDiem = km > 299.99 ? 1400 : 0;
 
       return {
         km,
