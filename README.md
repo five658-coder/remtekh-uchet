@@ -27,23 +27,25 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       width: 100%;
-      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100vw;
       overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.35;
       -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      padding: 10px 10px calc(24px + env(safe-area-inset-bottom));
+      padding: 10px 10px calc(28px + env(safe-area-inset-bottom));
     }
 
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       margin: 0 auto;
     }
 
@@ -60,9 +62,9 @@
       font-size: 17px;
       font-weight: 700;
       color: var(--primary);
-      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .badge {
@@ -81,18 +83,20 @@
     }
 
     .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
       gap: 8px;
+      width: 100%;
       margin-bottom: 10px;
     }
 
     .stat-card {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
       background: var(--card);
       border-radius: var(--radius);
       padding: 9px 10px;
       border: 1px solid #e2e8f0;
-      min-width: 0;
     }
 
     .stat-card.salary {
@@ -110,14 +114,13 @@
       color: var(--muted);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .stat-value {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       margin-top: 2px;
       white-space: nowrap;
@@ -158,6 +161,7 @@
 
     .form-group {
       margin-bottom: 10px;
+      width: 100%;
       min-width: 0;
     }
 
@@ -179,7 +183,7 @@
       font-size: 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: #fff;
+      background-color: #fff;
       color: var(--text);
       outline: none;
       -webkit-appearance: none;
@@ -192,10 +196,13 @@
       background-repeat: no-repeat;
       background-position: right 9px center;
       text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
     }
 
     input[type="date"] {
-      padding-right: 6px;
+      line-height: 38px;
+      padding-right: 8px;
     }
 
     select:focus, input:focus {
@@ -203,27 +210,49 @@
       box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.14);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .flex-row {
+      display: flex;
       gap: 8px;
+      width: 100%;
+    }
+
+    .flex-col-half {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
     }
 
     .splice-row {
-      display: grid;
-      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+      display: flex;
       gap: 8px;
+      width: 100%;
       margin-bottom: 6px;
     }
 
+    .splice-select-wrap {
+      flex: 2.3 1 0;
+      width: 0;
+      min-width: 0;
+    }
+
+    .splice-qty-wrap {
+      flex: 1 1 0;
+      width: 0;
+      min-width: 0;
+    }
+
     .toggles-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
+      flex-wrap: wrap;
       gap: 6px;
+      width: 100%;
       margin-top: 4px;
     }
 
     .toggle-btn {
+      flex: 1 1 calc(50% - 3px);
+      max-width: calc(50% - 3px);
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -233,8 +262,6 @@
       background: #fff;
       cursor: pointer;
       text-align: left;
-      min-width: 0;
-      width: 100%;
     }
 
     .toggle-btn.active {
@@ -247,6 +274,10 @@
       font-weight: 700;
       color: var(--text);
       line-height: 1.2;
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .toggle-btn.active .toggle-title {
@@ -265,6 +296,7 @@
       border-radius: 10px;
       padding: 10px;
       margin: 10px 0;
+      width: 100%;
     }
 
     .calc-line {
@@ -296,6 +328,7 @@
     }
 
     .btn-submit {
+      display: block;
       width: 100%;
       height: 46px;
       background: var(--primary);
@@ -320,6 +353,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      width: 100%;
     }
 
     .history-item:last-child {
@@ -385,7 +419,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.2);
       text-align: center;
       width: max-content;
-      max-width: 90vw;
+      max-width: 88vw;
     }
   </style>
 </head>
@@ -412,23 +446,22 @@
     <div class="card">
       <div class="card-title">Новый выезд</div>
 
-      <div class="row-2">
-        <div class="form-group">
-          <label for="employeeSelect">Сотрудник</label>
-          <select id="employeeSelect"></select>
-        </div>
-        <div class="form-group">
-          <label for="tripDate">Дата выезда</label>
-          <input type="date" id="tripDate" />
-        </div>
+      <div class="form-group">
+        <label for="employeeSelect">Сотрудник</label>
+        <select id="employeeSelect"></select>
       </div>
 
-      <div class="row-2">
-        <div class="form-group">
+      <div class="form-group">
+        <label for="tripDate">Дата выезда</label>
+        <input type="date" id="tripDate" />
+      </div>
+
+      <div class="flex-row">
+        <div class="form-group flex-col-half">
           <label for="kmInput">Пробег (КМ)</label>
           <input type="number" id="kmInput" placeholder="0" min="0" inputmode="numeric" />
         </div>
-        <div class="form-group">
+        <div class="form-group flex-col-half">
           <label for="extraInput">Доплаты (₽)</label>
           <input type="number" id="extraInput" placeholder="0" min="0" inputmode="numeric" />
         </div>
@@ -592,6 +625,8 @@
         const row = document.createElement("div");
         row.className = "splice-row";
 
+        const selWrap = document.createElement("div");
+        selWrap.className = "splice-select-wrap";
         const sel = document.createElement("select");
         sel.id = `w${i}`;
         widths.forEach(w => {
@@ -600,13 +635,17 @@
           o.textContent = w ? `${w} мм (${SPLICE_PRICES[w].toLocaleString("ru-RU")} ₽)` : `Лента ${i}: нет`;
           sel.appendChild(o);
         });
+        selWrap.appendChild(sel);
 
+        const qtyWrap = document.createElement("div");
+        qtyWrap.className = "splice-qty-wrap";
         const qty = document.createElement("input");
         qty.type = "number";
         qty.id = `q${i}`;
         qty.placeholder = "Шт.";
         qty.min = "0";
         qty.inputMode = "numeric";
+        qtyWrap.appendChild(qty);
 
         sel.addEventListener("change", () => {
           if (sel.value && !qty.value) qty.value = "1";
@@ -615,8 +654,8 @@
         });
         qty.addEventListener("input", recalculate);
 
-        row.appendChild(sel);
-        row.appendChild(qty);
+        row.appendChild(selWrap);
+        row.appendChild(qtyWrap);
         splicesContainer.appendChild(row);
       }
 
