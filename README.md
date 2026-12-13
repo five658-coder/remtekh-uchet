@@ -13,6 +13,8 @@
       --primary-light: #eff6ff;
       --accent: #0f766e;
       --accent-light: #f0fdfa;
+      --admin: #7e22ce;
+      --admin-light: #faf5ff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #cbd5e1;
@@ -80,6 +82,91 @@
     .badge.max-active {
       background: #dcfce7;
       color: #166534;
+    }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .user-bar.admin-bar {
+      background: var(--admin-light);
+      border-color: #d8b4fe;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .user-bar.admin-bar .user-name {
+      color: var(--admin);
+    }
+
+    .user-sub {
+      font-size: 11px;
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .user-bar.admin-bar .user-sub {
+      color: #6b21a8;
+    }
+
+    .btn-logout {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .auth-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 16px;
+      border: 1px solid #cbd5e1;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .auth-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .auth-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .pin-input {
+      width: 100%;
+      height: 50px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 8px;
+      text-align: center;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      outline: none;
+      background: #f8fafc;
     }
 
     .summary-grid {
@@ -157,6 +244,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .form-group {
@@ -290,6 +378,57 @@
       margin-top: 2px;
     }
 
+    .photo-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      text-align: center;
+    }
+
+    .btn-photo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 40px;
+      background: #fff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .photo-preview-wrap {
+      margin-top: 8px;
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .photo-preview-wrap img {
+      max-width: 100%;
+      max-height: 150px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+
+    .btn-remove-photo {
+      margin-top: 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .live-calc {
       background: #f8fafc;
       border: 1px dashed #94a3b8;
@@ -346,62 +485,78 @@
       cursor: not-allowed;
     }
 
-    .history-item {
-      border-bottom: 1px solid #e2e8f0;
-      padding: 8px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .history-item:last-child {
-      border-bottom: none;
-    }
-
-    .h-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .h-date {
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .h-desc {
+    .btn-refresh {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 4px 9px;
       font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-      word-break: break-word;
-    }
-
-    .h-sum {
-      text-align: right;
+      font-weight: 700;
+      cursor: pointer;
       flex-shrink: 0;
     }
 
-    .h-zp {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
+    .admin-filter {
+      margin-bottom: 8px;
     }
 
-    .h-sut {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--accent);
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
     }
 
-    .btn-clear {
-      background: none;
-      border: none;
-      color: #dc2626;
+    table.personal-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+      text-align: left;
     }
+
+    table.personal-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      padding: 8px 7px;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    table.personal-table td {
+      padding: 8px 7px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
+    }
+
+    table.personal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .td-num {
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .td-zp { color: var(--primary); }
+    .td-sut { color: var(--accent); font-size: 11px; }
+
+    .photo-link {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0284c7;
+      text-decoration: none;
+      background: #e0f2fe;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .hidden { display: none !important; }
 
     .toast {
       position: fixed;
@@ -430,104 +585,167 @@
       <span id="envBadge" class="badge">Веб-режим</span>
     </div>
 
-    <div class="summary-grid">
-      <div class="stat-card salary">
-        <div class="stat-label">ЗП за месяц</div>
-        <div class="stat-value" id="statSalary">0 ₽</div>
-        <div class="stat-sub" id="statTrips">Выездов: 0 | Стыков: 0</div>
-      </div>
-      <div class="stat-card perdiem">
-        <div class="stat-label">Суточные (&gt;299,99 км)</div>
-        <div class="stat-value" id="statPerDiem">0 ₽</div>
-        <div class="stat-sub" id="statKm">Пробег: 0 км</div>
-      </div>
+    <!-- ЭКРАН АВТОРИЗАЦИИ ПО ПИН-КОДУ -->
+    <div id="authScreen" class="auth-card hidden">
+      <div class="auth-title">Вход в личный кабинет</div>
+      <div class="auth-desc">Введите ваш персональный ПИН-код или код руководителя.</div>
+      <input type="password" id="pinInput" class="pin-input" maxlength="6" placeholder="••••" inputmode="numeric" />
+      <button type="button" class="btn-submit" id="loginBtn">Войти</button>
     </div>
 
-    <div class="card">
-      <div class="card-title">Новый выезд</div>
-
-      <div class="form-group">
-        <label for="employeeSelect">Сотрудник</label>
-        <select id="employeeSelect"></select>
-      </div>
-
-      <div class="form-group">
-        <label for="tripDate">Дата выезда</label>
-        <input type="date" id="tripDate" />
-      </div>
-
-      <div class="flex-row">
-        <div class="form-group flex-col-half">
-          <label for="kmInput">Пробег (КМ)</label>
-          <input type="number" id="kmInput" placeholder="0" min="0" inputmode="numeric" />
-        </div>
-        <div class="form-group flex-col-half">
-          <label for="extraInput">Доплаты (₽)</label>
-          <input type="number" id="extraInput" placeholder="0" min="0" inputmode="numeric" />
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Стыковка ленты (ширина и кол-во)</label>
-        <div id="splicesContainer"></div>
-      </div>
-
-      <div class="form-group">
-        <label>Условия и надбавки</label>
-        <div class="toggles-grid">
-          <button type="button" class="toggle-btn" data-key="pereklad" data-price="1500">
-            <span class="toggle-title">Переклад</span>
-            <span class="toggle-price">+1 500 ₽ к стыку</span>
-          </button>
-          <button type="button" class="toggle-btn" data-key="night" data-price="2500">
-            <span class="toggle-title">Ночной выезд</span>
-            <span class="toggle-price">+2 500 ₽ к стыку</span>
-          </button>
-          <button type="button" class="toggle-btn" data-key="weekend" data-price="2500">
-            <span class="toggle-title">Выходной день</span>
-            <span class="toggle-price">+2 500 ₽ к стыку</span>
-          </button>
-          <button type="button" class="toggle-btn" data-key="dismantle" data-price="3500">
-            <span class="toggle-title">Демонтаж ≤ 30 м</span>
-            <span class="toggle-price">+3 500 ₽ к стыку</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="noteInput">Объект / Примечание</label>
-        <input type="text" id="noteInput" placeholder="Например: Сегежа, ЛК №56" />
-      </div>
-
-      <div class="live-calc">
-        <div class="calc-line">
-          <span>Путь (<span id="calcKmRate">4</span> ₽/км):</span>
-          <strong id="calcPathSum">0 ₽</strong>
-        </div>
-        <div class="calc-line">
-          <span>Стыки и надбавки:</span>
-          <strong id="calcSplicesSum">0 ₽</strong>
-        </div>
-        <div class="calc-total">
-          <span>ИТОГО за выезд (ЗП):</span>
-          <span id="calcTotalSalary">0 ₽</span>
-        </div>
-        <div class="calc-perdiem">
-          <span>Суточные (отдельно):</span>
-          <span id="calcPerDiem">0 ₽</span>
-        </div>
-      </div>
-
-      <button type="button" class="btn-submit" id="submitBtn">Сохранить и отправить</button>
+    <!-- ЭКРАН ЗАГРУЗКИ -->
+    <div id="loadingScreen" class="auth-card">
+      <div class="auth-title">Проверка доступа...</div>
+      <div class="auth-desc">Синхронизация с сервером ООО «РЕМАТЕХ-ГРУПП»</div>
     </div>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Мои записи (локально)</span>
-        <button type="button" class="btn-clear" id="clearHistoryBtn">Очистить</button>
+    <!-- ОСНОВНОЙ КАБИНЕТ -->
+    <div id="mainScreen" class="hidden">
+      <div class="user-bar" id="userBar">
+        <div>
+          <div class="user-name" id="currentEmployeeName">—</div>
+          <div class="user-sub" id="userSubTitle">Персональный доступ подтвержден</div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Выйти / ПИН</button>
       </div>
-      <div id="historyList">
-        <div class="h-desc">Записей пока нет</div>
+
+      <div class="summary-grid">
+        <div class="stat-card salary">
+          <div class="stat-label" id="statSalaryLabel">Моя ЗП (месяц)</div>
+          <div class="stat-value" id="statSalary">0 ₽</div>
+          <div class="stat-sub" id="statTrips">Выездов: 0 | Стыков: 0</div>
+        </div>
+        <div class="stat-card perdiem">
+          <div class="stat-label">Суточные (&gt;299,99 км)</div>
+          <div class="stat-value" id="statPerDiem">0 ₽</div>
+          <div class="stat-sub" id="statKm">Пробег: 0 км</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" id="formCardTitle">Записать мой выезд</div>
+
+        <!-- ВЫБОР СОТРУДНИКА (ТОЛЬКО ДЛЯ АДМИНА 0102) -->
+        <div class="form-group hidden" id="adminEmpSelectGroup">
+          <label for="adminEmpSelect">Сотрудник (за кого вносится запись)</label>
+          <select id="adminEmpSelect">
+            <option value="">— Выберите сотрудника —</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tripDate">Дата выезда</label>
+          <input type="date" id="tripDate" />
+        </div>
+
+        <div class="flex-row">
+          <div class="form-group flex-col-half">
+            <label for="kmInput">Пробег (КМ)</label>
+            <input type="number" id="kmInput" placeholder="0" min="0" inputmode="numeric" />
+          </div>
+          <div class="form-group flex-col-half">
+            <label for="extraInput">Доплаты (₽)</label>
+            <input type="number" id="extraInput" placeholder="0" min="0" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Стыковка ленты (ширина и кол-во)</label>
+          <div id="splicesContainer"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Условия и надбавки</label>
+          <div class="toggles-grid">
+            <button type="button" class="toggle-btn" data-key="pereklad" data-price="1500">
+              <span class="toggle-title">Переклад</span>
+              <span class="toggle-price">+1 500 ₽ к стыку</span>
+            </button>
+            <button type="button" class="toggle-btn" data-key="night" data-price="2500">
+              <span class="toggle-title">Ночной выезд</span>
+              <span class="toggle-price">+2 500 ₽ к стыку</span>
+            </button>
+            <button type="button" class="toggle-btn" data-key="weekend" data-price="2500">
+              <span class="toggle-title">Выходной день</span>
+              <span class="toggle-price">+2 500 ₽ к стыку</span>
+            </button>
+            <button type="button" class="toggle-btn" data-key="dismantle" data-price="3500">
+              <span class="toggle-title">Демонтаж ≤ 30 м</span>
+              <span class="toggle-price">+3 500 ₽ к стыку</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="noteInput">Объект / Примечание</label>
+          <input type="text" id="noteInput" placeholder="Например: Сегежа, ЛК №56" />
+        </div>
+
+        <div class="form-group">
+          <label>Фотоотчет выезда (опционально)</label>
+          <div class="photo-box">
+            <input type="file" id="photoFileInput" accept="image/*" class="hidden" />
+            <button type="button" class="btn-photo" id="pickPhotoBtn">📷 Прикрепить фото / Снять</button>
+            <div id="photoPreviewWrap" class="photo-preview-wrap hidden">
+              <img id="photoPreviewImg" src="" alt="Предпросмотр" />
+              <div>
+                <button type="button" class="btn-remove-photo" id="removePhotoBtn">Удалить фото</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="live-calc">
+          <div class="calc-line">
+            <span>Путь (<span id="calcKmRate">4</span> ₽/км):</span>
+            <strong id="calcPathSum">0 ₽</strong>
+          </div>
+          <div class="calc-line">
+            <span>Стыки и надбавки:</span>
+            <strong id="calcSplicesSum">0 ₽</strong>
+          </div>
+          <div class="calc-total">
+            <span>ИТОГО за выезд (ЗП):</span>
+            <span id="calcTotalSalary">0 ₽</span>
+          </div>
+          <div class="calc-perdiem">
+            <span>Суточные (отдельно):</span>
+            <span id="calcPerDiem">0 ₽</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-submit" id="submitBtn">Сохранить и отправить</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="tableCardTitle">Моя таблица выездов</span>
+          <button type="button" class="btn-refresh" id="refreshBtn">Обновить</button>
+        </div>
+
+        <!-- ФИЛЬТР ПО СОТРУДНИКУ ДЛЯ АДМИНА -->
+        <div class="admin-filter hidden" id="adminFilterWrap">
+          <select id="adminFilterEmp">
+            <option value="ALL">Все сотрудники бригады</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="personal-table">
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th id="thEmpCol" class="hidden">Сотрудник</th>
+                <th>КМ / Стыки</th>
+                <th>Условия / Фото</th>
+                <th style="text-align:right;">Начислено</th>
+              </tr>
+            </thead>
+            <tbody id="personalTableBody">
+              <tr><td colspan="5" style="color:#64748b; text-align:center; padding:14px;">Загрузка записей...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>
@@ -546,7 +764,8 @@
       "Мареев И.В.",
       "Пузаков В.А.",
       "Солдатенко Н.Н.",
-      "Макушин Н.Н."
+      "Макушин Н.Н.",
+      "Стадниченко Н.С."
     ];
 
     const SPLICE_PRICES = {
@@ -570,54 +789,102 @@
     };
 
     let maxUserId = "";
+    let authPin = "";
+    let currentRole = "employee";
+    let currentEmployee = "";
+    let cachedTrips = [];
+    let compressedPhotoBase64 = "";
+    let compressedPhotoName = "";
     let memoryStorage = {};
 
     function safeGetItem(key) {
-      try {
-        return window.localStorage.getItem(key);
-      } catch (e) {
-        return memoryStorage[key] || null;
-      }
+      try { return window.localStorage.getItem(key); } catch (e) { return memoryStorage[key] || null; }
     }
 
     function safeSetItem(key, val) {
-      try {
-        window.localStorage.setItem(key, val);
-      } catch (e) {
-        memoryStorage[key] = val;
-      }
+      try { window.localStorage.setItem(key, val); } catch (e) { memoryStorage[key] = val; }
+    }
+
+    function safeRemoveItem(key) {
+      try { window.localStorage.removeItem(key); } catch (e) { delete memoryStorage[key]; }
     }
 
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 3200);
+      setTimeout(() => { t.style.display = "none"; }, 3400);
     }
 
     function formatRub(num) {
       return Math.round(num).toLocaleString("ru-RU") + " ₽";
     }
 
-    function initApp() {
-      const empSelect = document.getElementById("employeeSelect");
-      EMPLOYEES.forEach(name => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        empSelect.appendChild(opt);
+    function showScreen(screenId) {
+      document.getElementById("loadingScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainScreen").classList.add("hidden");
+      document.getElementById(screenId).classList.remove("hidden");
+    }
+
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const img = new Image();
+          img.onload = function() {
+            const maxDim = 1200;
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.72);
+            resolve(dataUrl);
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
       });
+    }
 
-      const savedEmp = safeGetItem("remtekh_selected_emp");
-      if (savedEmp && EMPLOYEES.includes(savedEmp)) {
-        empSelect.value = savedEmp;
-      }
-
+    async function initApp() {
       const today = new Date();
       const yyyy = today.getFullYear();
       const mm = String(today.getMonth() + 1).padStart(2, "0");
       const dd = String(today.getDate()).padStart(2, "0");
       document.getElementById("tripDate").value = `${yyyy}-${mm}-${dd}`;
+
+      const adminEmpSelect = document.getElementById("adminEmpSelect");
+      const adminFilterEmp = document.getElementById("adminFilterEmp");
+      EMPLOYEES.forEach(emp => {
+        const opt1 = document.createElement("option");
+        opt1.value = emp;
+        opt1.textContent = emp;
+        adminEmpSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = emp;
+        opt2.textContent = emp;
+        adminFilterEmp.appendChild(opt2);
+      });
+
+      adminFilterEmp.addEventListener("change", () => {
+        renderPersonalTable(cachedTrips);
+      });
 
       const splicesContainer = document.getElementById("splicesContainer");
       const widths = ["", "500", "650", "800", "1000", "1200", "1400", "1600", "1800", "2000"];
@@ -668,18 +935,38 @@
         });
       });
 
-      document.getElementById("kmInput").addEventListener("input", recalculate);
-      document.getElementById("extraInput").addEventListener("input", recalculate);
-      empSelect.addEventListener("change", () => {
-        safeSetItem("remtekh_selected_emp", empSelect.value);
-        renderHistory();
+      const photoInput = document.getElementById("photoFileInput");
+      document.getElementById("pickPhotoBtn").addEventListener("click", () => photoInput.click());
+      photoInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          showToast("Сжатие фото...");
+          compressedPhotoBase64 = await compressImageFile(file);
+          compressedPhotoName = file.name || "photo.jpg";
+          document.getElementById("photoPreviewImg").src = compressedPhotoBase64;
+          document.getElementById("photoPreviewWrap").classList.remove("hidden");
+          showToast("Фото готово к отправке");
+        } catch (err) {
+          showToast("Не удалось обработать фото");
+        }
       });
 
+      document.getElementById("removePhotoBtn").addEventListener("click", clearPhoto);
+
+      document.getElementById("kmInput").addEventListener("input", recalculate);
+      document.getElementById("extraInput").addEventListener("input", recalculate);
       document.getElementById("submitBtn").addEventListener("click", handleSave);
-      document.getElementById("clearHistoryBtn").addEventListener("click", () => {
-        safeSetItem("remtekh_trips", "[]");
-        renderHistory();
-        showToast("Локальная история очищена");
+      document.getElementById("loginBtn").addEventListener("click", handleLogin);
+      document.getElementById("refreshBtn").addEventListener("click", () => fetchPersonalData(true));
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        safeRemoveItem("remtekh_pin");
+        authPin = "";
+        currentRole = "employee";
+        currentEmployee = "";
+        cachedTrips = [];
+        document.getElementById("pinInput").value = "";
+        showScreen("authScreen");
       });
 
       try {
@@ -693,22 +980,177 @@
           badge.classList.add("max-active");
 
           const user = window.WebApp.initDataUnsafe && window.WebApp.initDataUnsafe.user;
-          if (user) {
-            maxUserId = String(user.id || "");
-            const lastName = (user.last_name || "").trim().toLowerCase();
-            if (lastName) {
-              const matched = EMPLOYEES.find(e => e.toLowerCase().startsWith(lastName));
-              if (matched) {
-                empSelect.value = matched;
-                safeSetItem("remtekh_selected_emp", matched);
-              }
-            }
+          if (user && user.id) {
+            maxUserId = String(user.id);
           }
         }
       } catch (e) {}
 
       recalculate();
-      renderHistory();
+
+      authPin = safeGetItem("remtekh_pin") || "";
+      if (maxUserId || authPin) {
+        await fetchPersonalData(false);
+      } else {
+        showScreen("authScreen");
+      }
+    }
+
+    function clearPhoto() {
+      compressedPhotoBase64 = "";
+      compressedPhotoName = "";
+      document.getElementById("photoFileInput").value = "";
+      document.getElementById("photoPreviewImg").src = "";
+      document.getElementById("photoPreviewWrap").classList.add("hidden");
+    }
+
+    function configureRoleUI() {
+      const isAdmin = currentRole === "admin";
+      const userBar = document.getElementById("userBar");
+      userBar.classList.toggle("admin-bar", isAdmin);
+
+      document.getElementById("currentEmployeeName").textContent = currentEmployee;
+      document.getElementById("userSubTitle").textContent = isAdmin
+        ? "Режим администратора (все выезды бригады)"
+        : "Персональный доступ подтвержден";
+
+      document.getElementById("statSalaryLabel").textContent = isAdmin
+        ? "Общая ЗП (месяц)"
+        : "Моя ЗП (месяц)";
+
+      document.getElementById("formCardTitle").textContent = isAdmin
+        ? "Добавить выезд за сотрудника"
+        : "Записать мой выезд";
+
+      document.getElementById("tableCardTitle").textContent = isAdmin
+        ? "Все выезды бригады"
+        : "Моя таблица выездов";
+
+      document.getElementById("adminEmpSelectGroup").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminFilterWrap").classList.toggle("hidden", !isAdmin);
+      document.getElementById("thEmpCol").classList.toggle("hidden", !isAdmin);
+    }
+
+    async function handleLogin() {
+      const pinVal = document.getElementById("pinInput").value.trim();
+      if (!pinVal) {
+        showToast("Введите ПИН-код");
+        return;
+      }
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      btn.textContent = "Проверка ПИН-кода...";
+
+      authPin = pinVal;
+      const ok = await fetchPersonalData(true);
+      if (ok) {
+        safeSetItem("remtekh_pin", authPin);
+      } else {
+        authPin = "";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "Войти";
+    }
+
+    async function fetchPersonalData(showFeedback) {
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "auth_and_get",
+            pin: authPin,
+            maxUserId: maxUserId
+          })
+        });
+        const data = await res.json();
+
+        if (data.status === "ok") {
+          currentRole = data.role || "employee";
+          currentEmployee = data.employee;
+          cachedTrips = data.trips || [];
+          configureRoleUI();
+          renderPersonalTable(cachedTrips);
+          showScreen("mainScreen");
+          if (showFeedback) showToast("Данные обновлены");
+          return true;
+        } else {
+          showScreen("authScreen");
+          if (showFeedback && data.message) {
+            showToast(data.message);
+          }
+          return false;
+        }
+      } catch (err) {
+        showScreen("authScreen");
+        if (showFeedback) showToast("Ошибка связи с сервером");
+        return false;
+      }
+    }
+
+    function renderPersonalTable(allTrips) {
+      const isAdmin = currentRole === "admin";
+      const filterEmp = isAdmin ? document.getElementById("adminFilterEmp").value : "ALL";
+
+      const visibleTrips = (isAdmin && filterEmp !== "ALL")
+        ? allTrips.filter(t => t.employee === filterEmp)
+        : allTrips;
+
+      let sumSalary = 0;
+      let sumPerDiem = 0;
+      let sumKm = 0;
+      let sumSplices = 0;
+
+      const now = new Date();
+      const curMonthSuffix = "." + String(now.getMonth() + 1).padStart(2, "0") + "." + now.getFullYear();
+
+      const monthTrips = visibleTrips.filter(t => String(t.date || "").endsWith(curMonthSuffix));
+
+      monthTrips.forEach(t => {
+        sumSalary += Number(t.totalSalary) || 0;
+        sumPerDiem += Number(t.perDiem) || 0;
+        sumKm += Number(t.km) || 0;
+        sumSplices += Number(t.splicesCount) || 0;
+      });
+
+      document.getElementById("statSalary").textContent = formatRub(sumSalary);
+      document.getElementById("statPerDiem").textContent = formatRub(sumPerDiem);
+      document.getElementById("statTrips").textContent = `Выездов: ${monthTrips.length} | Стыков: ${sumSplices}`;
+      document.getElementById("statKm").textContent = `Пробег: ${sumKm} км`;
+
+      const tbody = document.getElementById("personalTableBody");
+      const colSpan = isAdmin ? 5 : 4;
+      if (visibleTrips.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${colSpan}" style="color:#64748b; text-align:center; padding:14px;">Записей пока нет</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = visibleTrips.map(t => {
+        const conds = [];
+        if (t.pereklad === "+") conds.push("Переклад");
+        if (t.night === "+") conds.push("Ночь");
+        if (t.weekend === "+") conds.push("Вых");
+        if (t.dismantle === "+") conds.push("Дем≤30м");
+        if (t.note) conds.push(t.note);
+
+        const photoBadge = (t.photoUrl && t.photoUrl.startsWith("http"))
+          ? `<div><a href="${t.photoUrl}" target="_blank" class="photo-link">📷 Фото</a></div>`
+          : "";
+
+        return `
+          <tr>
+            <td style="white-space:nowrap; font-weight:600;">${t.date}</td>
+            ${isAdmin ? `<td style="font-weight:700; color:#1e293b;">${t.employee || "—"}</td>` : ""}
+            <td>${t.km} км<br><span style="color:#64748b; font-size:11px;">Стыков: ${t.splicesCount}</span></td>
+            <td style="color:#475569; font-size:11px;">${conds.length ? conds.join(", ") : "—"}${photoBadge}</td>
+            <td class="td-num">
+              <div class="td-zp">${formatRub(t.totalSalary)}</div>
+              ${Number(t.perDiem) > 0 ? `<div class="td-sut">+${formatRub(t.perDiem)} сут.</div>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function getCalculation() {
@@ -773,8 +1215,15 @@
     }
 
     async function handleSave() {
+      const isAdmin = currentRole === "admin";
+      const targetEmp = isAdmin ? document.getElementById("adminEmpSelect").value : currentEmployee;
+
+      if (isAdmin && !targetEmp) {
+        showToast("Выберите сотрудника из списка");
+        return;
+      }
+
       const btn = document.getElementById("submitBtn");
-      const emp = document.getElementById("employeeSelect").value;
       const rawDate = document.getElementById("tripDate").value;
       const formattedDate = formatDisplayDate(rawDate);
       const note = document.getElementById("noteInput").value.trim();
@@ -786,11 +1235,14 @@
       }
 
       btn.disabled = true;
-      btn.textContent = "Отправка в таблицу...";
+      btn.textContent = compressedPhotoBase64 ? "Загрузка фото и данных..." : "Сохранение на сервер...";
 
       const payload = {
+        action: "save_trip",
+        pin: authPin,
+        maxUserId: maxUserId,
+        employee: targetEmp,
         date: formattedDate,
-        employee: emp,
         km: c.km,
         kmRate: c.kmRate,
         pathSum: c.pathSum,
@@ -809,103 +1261,43 @@
         totalSalary: c.totalSalary,
         perDiem: c.perDiem,
         note: note,
-        maxUserId: maxUserId
+        photoBase64: compressedPhotoBase64,
+        photoName: compressedPhotoName
       };
 
       try {
-        await fetch(GOOGLE_SCRIPT_URL, {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
-          mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        showToast("Выезд отправлен в Google Таблицу!");
+        const data = await res.json();
+
+        if (data.status === "success") {
+          showToast("Выезд успешно сохранен!");
+          cachedTrips = data.trips || [];
+          renderPersonalTable(cachedTrips);
+
+          document.getElementById("kmInput").value = "";
+          document.getElementById("extraInput").value = "";
+          document.getElementById("noteInput").value = "";
+          for (let i = 1; i <= 3; i++) {
+            document.getElementById(`w${i}`).value = "";
+            document.getElementById(`q${i}`).value = "";
+          }
+          Object.keys(toggles).forEach(k => toggles[k] = false);
+          document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
+          clearPhoto();
+          recalculate();
+        } else {
+          showToast(data.message || "Ошибка при сохранении");
+        }
       } catch (err) {
-        showToast("Сохранено локально (ошибка сети)");
+        showToast("Ошибка сети. Проверьте интернет.");
       }
-
-      let trips = [];
-      try {
-        trips = JSON.parse(safeGetItem("remtekh_trips") || "[]");
-      } catch (e) {
-        trips = [];
-      }
-      trips.unshift(payload);
-      safeSetItem("remtekh_trips", JSON.stringify(trips));
-
-      document.getElementById("kmInput").value = "";
-      document.getElementById("extraInput").value = "";
-      document.getElementById("noteInput").value = "";
-      for (let i = 1; i <= 3; i++) {
-        document.getElementById(`w${i}`).value = "";
-        document.getElementById(`q${i}`).value = "";
-      }
-      Object.keys(toggles).forEach(k => toggles[k] = false);
-      document.querySelectorAll(".toggle-btn").forEach(b => b.classList.remove("active"));
-
-      recalculate();
-      renderHistory();
 
       btn.disabled = false;
       btn.textContent = "Сохранить и отправить";
-    }
-
-    function renderHistory() {
-      const emp = document.getElementById("employeeSelect").value;
-      let trips = [];
-      try {
-        trips = JSON.parse(safeGetItem("remtekh_trips") || "[]");
-      } catch (e) {
-        trips = [];
-      }
-
-      const myTrips = trips.filter(t => t.employee === emp);
-
-      let sumSalary = 0;
-      let sumPerDiem = 0;
-      let sumKm = 0;
-      let sumSplices = 0;
-
-      myTrips.forEach(t => {
-        sumSalary += Number(t.totalSalary) || 0;
-        sumPerDiem += Number(t.perDiem) || 0;
-        sumKm += Number(t.km) || 0;
-        sumSplices += (Number(t.q1) || 0) + (Number(t.q2) || 0) + (Number(t.q3) || 0);
-      });
-
-      document.getElementById("statSalary").textContent = formatRub(sumSalary);
-      document.getElementById("statPerDiem").textContent = formatRub(sumPerDiem);
-      document.getElementById("statTrips").textContent = `Выездов: ${myTrips.length} | Стыков: ${sumSplices}`;
-      document.getElementById("statKm").textContent = `Пробег: ${sumKm} км`;
-
-      const list = document.getElementById("historyList");
-      if (myTrips.length === 0) {
-        list.innerHTML = '<div class="h-desc">Записей пока нет</div>';
-        return;
-      }
-
-      list.innerHTML = myTrips.map(t => {
-        const flags = [];
-        if (t.pereklad === "+") flags.push("Переклад");
-        if (t.night === "+") flags.push("Ночь");
-        if (t.weekend === "+") flags.push("Выходной");
-        if (t.dismantle === "+") flags.push("Демонтаж ≤30м");
-        const qTotal = (Number(t.q1) || 0) + (Number(t.q2) || 0) + (Number(t.q3) || 0);
-        const sub = `${t.km} км • Стыков: ${qTotal}${flags.length ? " • " + flags.join(", ") : ""}${t.note ? " (" + t.note + ")" : ""}`;
-
-        return `
-          <div class="history-item">
-            <div class="h-info">
-              <div class="h-date">${t.date}</div>
-              <div class="h-desc">${sub}</div>
-            </div>
-            <div class="h-sum">
-              <div class="h-zp">${formatRub(t.totalSalary)}</div>
-              ${t.perDiem > 0 ? `<div class="h-sut">+ суточные ${formatRub(t.perDiem)}</div>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
     }
 
     initApp();
