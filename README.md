@@ -51,8 +51,10 @@ html,body{background:#101216;color:#FFF;font-family:-apple-system,BlinkMacSystem
 .tab.act{background:#D94100;color:#FFF;border-color:#D94100}
 .item{background:#0D0F12;border:1px solid #374151;border-radius:10px;padding:10px;margin-bottom:8px;font-size:13px}
 .item-h{display:flex;justify-content:space-between;font-weight:700;color:#FFF;margin-bottom:4px}
+.item-f{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px solid #1F2937}
 .badge{display:inline-block;background:#262A34;color:#FDBA74;border:1px solid #D94100;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;margin-top:4px;margin-right:4px}
-.photo-lnk{color:#F97316;font-weight:700;text-decoration:none;display:inline-block;margin-top:5px}
+.photo-lnk{color:#F97316;font-weight:700;text-decoration:none;font-size:12px}
+.btn-rm{background:#2A1618;color:#F87171;border:1px solid #7F1D1D;border-radius:7px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
 .hide{display:none!important}
 .pin-box{text-align:center;padding:24px 14px}
 .pin-inp{text-align:center;font-size:24px;letter-spacing:8px;max-width:200px;margin:14px auto}
@@ -126,6 +128,11 @@ html,body{background:#101216;color:#FFF;font-family:-apple-system,BlinkMacSystem
         </div>
 
         <div style="margin-bottom:10px">
+          <label class="lbl">Объект / Примечание</label>
+          <input type="text" id="tripObj" class="inp" placeholder="Например: Сегежский ЦБК, ЛК №56">
+        </div>
+
+        <div style="margin-bottom:10px">
           <label class="lbl">Дата выезда</label>
           <input type="date" id="tripDate" class="inp">
         </div>
@@ -154,16 +161,9 @@ html,body{background:#101216;color:#FFF;font-family:-apple-system,BlinkMacSystem
           <div id="jointsList"></div>
         </div>
 
-        <!-- ДОПЛАТЫ И СКЛАД -->
+        <!-- ОБЩИЕ ДОПЛАТЫ, СКЛАД И ДОП. ДОПЛАТЫ -->
         <div class="ttl" style="margin-top:12px">Доплаты и цех</div>
-        <div class="chk" id="chkPereklad" onclick="toggleOpt('pereklad')">
-          <div class="box">✓</div>
-          <div class="chk-txt">
-            <div class="chk-t">Переклад (+1 500 ₽)</div>
-            <div class="chk-s" id="subPereklad">Нажмите, чтобы включить в выезд</div>
-          </div>
-        </div>
-        <div class="chk" id="chkDemontazh" onclick="toggleOpt('demontazh')">
+        <div class="chk" id="chkDemontazh" onclick="toggleDemontazh()">
           <div class="box">✓</div>
           <div class="chk-txt">
             <div class="chk-t">Демонтаж конвейера ≤ 30 м (+3 500 ₽)</div>
@@ -171,9 +171,15 @@ html,body{background:#101216;color:#FFF;font-family:-apple-system,BlinkMacSystem
           </div>
         </div>
 
-        <div style="margin-top:10px">
-          <label class="lbl">Работа на складе, ₽ (свободная сумма)</label>
-          <input type="number" id="warehouseInp" class="inp" placeholder="0" inputmode="numeric" oninput="recalc()">
+        <div class="row" style="margin-top:10px;margin-bottom:0">
+          <div class="col">
+            <label class="lbl">Работа на складе, ₽</label>
+            <input type="number" id="warehouseInp" class="inp" placeholder="0" inputmode="numeric" oninput="recalc()">
+          </div>
+          <div class="col">
+            <label class="lbl">Доп. доплаты, ₽</label>
+            <input type="number" id="extraInp" class="inp" placeholder="0" inputmode="numeric" oninput="recalc()">
+          </div>
         </div>
 
         <div style="margin-top:10px">
@@ -248,7 +254,6 @@ let state = {
   maxUserId: "",
   days: 1,
   joints: [],
-  pereklad: false,
   demontazh: false,
   photoBase64: "",
   trips: []
@@ -367,7 +372,7 @@ function chgDays(d) {
 }
 
 function addJoint() {
-  state.joints.push({ id: Date.now() + Math.random(), width: 1000, qty: 1, night: false, weekend: false });
+  state.joints.push({ id: Date.now() + Math.random(), width: 1000, qty: 1, pereklad: false, night: false, weekend: false });
   renderJoints();
   recalc();
 }
@@ -383,6 +388,7 @@ function updJoint(id, field, val) {
   if (!j) return;
   if (field === "qty") j.qty = Math.max(1, j.qty + val);
   else if (field === "width") j.width = Number(val);
+  else if (field === "pereklad") j.pereklad = !j.pereklad;
   else if (field === "night") j.night = !j.night;
   else if (field === "weekend") j.weekend = !j.weekend;
   renderJoints();
@@ -414,6 +420,13 @@ function renderJoints() {
         </div>
         <button type="button" class="btn-del" onclick="delJoint(${j.id})">✕</button>
       </div>
+      <div class="chk ${j.pereklad?'on':''}" onclick="updJoint(${j.id},'pereklad')">
+        <div class="box">✓</div>
+        <div class="chk-txt">
+          <div class="chk-t">Переклад (+1 500 ₽/шт)</div>
+          <div class="chk-s">${j.pereklad ? 'Добавлено к этому стыку (+' + (j.qty*1500) + ' ₽)' : 'Отметить переклад'}</div>
+        </div>
+      </div>
       <div class="chk ${j.night?'on':''}" onclick="updJoint(${j.id},'night')">
         <div class="box">✓</div>
         <div class="chk-txt">
@@ -432,12 +445,12 @@ function renderJoints() {
   }).join("");
 }
 
-function toggleOpt(key) {
-  state[key] = !state[key];
-  const el = document.getElementById(key === "pereklad" ? "chkPereklad" : "chkDemontazh");
-  const sub = document.getElementById(key === "pereklad" ? "subPereklad" : "subDemontazh");
-  el.classList.toggle("on", state[key]);
-  sub.textContent = state[key] ? "Включено в выезд" : "Нажмите, чтобы включить в выезд";
+function toggleDemontazh() {
+  state.demontazh = !state.demontazh;
+  const el = document.getElementById("chkDemontazh");
+  const sub = document.getElementById("subDemontazh");
+  el.classList.toggle("on", state.demontazh);
+  sub.textContent = state.demontazh ? "Включено в выезд" : "Нажмите, чтобы включить в выезд";
   recalc();
 }
 
@@ -446,34 +459,37 @@ function recalc() {
   const kmRate = km === 0 ? 0 : (km < 300 ? 4 : (km < 600 ? 6 : 8));
   const roadPay = Math.round(km * kmRate);
 
-  let jointsTotalPay = 0, jointsCount = 0, nightCount = 0, weekendCount = 0;
+  let jointsTotalPay = 0, jointsCount = 0, perekladCount = 0, nightCount = 0, weekendCount = 0;
   const descArr = [];
 
   state.joints.forEach(j => {
     const base = (WIDTH_PRICES[j.width] || 0) * j.qty;
+    const pAdd = j.pereklad ? 1500 * j.qty : 0;
     const nAdd = j.night ? 2500 * j.qty : 0;
     const wAdd = j.weekend ? 2500 * j.qty : 0;
-    jointsTotalPay += base + nAdd + wAdd;
+    jointsTotalPay += base + pAdd + nAdd + wAdd;
     jointsCount += j.qty;
+    if (j.pereklad) perekladCount += j.qty;
     if (j.night) nightCount += j.qty;
     if (j.weekend) weekendCount += j.qty;
     const tags = [];
+    if (j.pereklad) tags.push("Перекл.");
     if (j.night) tags.push("Ночн.");
     if (j.weekend) tags.push("Вых.");
     descArr.push(`${j.width}мм×${j.qty}${tags.length ? "["+tags.join(",")+"]" : ""}`);
   });
 
-  const perPay = state.pereklad ? 1500 : 0;
   const demPay = state.demontazh ? 3500 : 0;
   const whPay = Math.max(0, Number(document.getElementById("warehouseInp").value) || 0);
+  const exPay = Math.max(0, Number(document.getElementById("extraInp").value) || 0);
 
-  const totalZp = roadPay + jointsTotalPay + perPay + demPay + whPay;
+  const totalZp = roadPay + jointsTotalPay + demPay + whPay + exPay;
   const sut = km > 299.99 ? state.days * 1400 : 0;
 
   document.getElementById("calcZp").textContent = totalZp.toLocaleString("ru-RU") + " ₽";
   document.getElementById("calcSut").textContent = sut.toLocaleString("ru-RU") + " ₽";
 
-  return { km, kmRate, roadPay, jointsTotalPay, jointsCount, nightCount, weekendCount, jointsDesc: descArr.join("; "), whPay, totalZp, sut };
+  return { km, kmRate, roadPay, jointsTotalPay, jointsCount, perekladCount, nightCount, weekendCount, jointsDesc: descArr.join("; "), whPay, exPay, totalZp, sut };
 }
 
 function handlePhoto(inp) {
@@ -505,6 +521,7 @@ async function saveTrip() {
   const parts = rawDate.split("-");
   const fmtDate = `${parts[2]}.${parts[1]}.${parts[0]}`;
   const emp = state.role === "admin" ? document.getElementById("empSelect").value : state.employee;
+  const objNote = document.getElementById("tripObj").value.trim();
 
   const btn = document.getElementById("btnSave");
   btn.disabled = true; btn.textContent = "Сохранение...";
@@ -516,6 +533,7 @@ async function saveTrip() {
       maxUserId: state.maxUserId,
       employee: emp,
       date: fmtDate,
+      objectNote: objNote,
       days: state.days,
       km: c.km,
       kmRate: c.kmRate,
@@ -523,23 +541,25 @@ async function saveTrip() {
       jointsDesc: c.jointsDesc,
       jointsCount: c.jointsCount,
       jointsTotalPay: c.jointsTotalPay,
-      pereklad: state.pereklad,
+      perekladCount: c.perekladCount,
       nightCount: c.nightCount,
       weekendCount: c.weekendCount,
       demontazh: state.demontazh,
       warehousePay: c.whPay,
+      extraPay: c.exPay,
       totalZp: c.totalZp,
       sut: c.sut,
       photoBase64: state.photoBase64
     });
     if (res.status === "ok") {
-      state.joints = []; state.pereklad = false; state.demontazh = false; state.days = 1; state.photoBase64 = "";
+      state.joints = []; state.demontazh = false; state.days = 1; state.photoBase64 = "";
+      document.getElementById("tripObj").value = "";
       document.getElementById("tripKm").value = "";
       document.getElementById("warehouseInp").value = "";
+      document.getElementById("extraInp").value = "";
       document.getElementById("photoInp").value = "";
       document.getElementById("photoStatus").textContent = "";
       document.getElementById("daysVal").textContent = "1";
-      document.getElementById("chkPereklad").classList.remove("on");
       document.getElementById("chkDemontazh").classList.remove("on");
       renderJoints(); recalc();
       await loadTrips();
@@ -551,6 +571,20 @@ async function saveTrip() {
     alert("Ошибка сети при отправке");
   }
   btn.disabled = false; btn.textContent = "Сохранить и отправить";
+}
+
+async function deleteTrip(rowIndex, dateStr, empName) {
+  if (!confirm(`Удалить запись от ${dateStr} (${empName})?`)) return;
+  try {
+    const res = await apiCall({ action: "delete_trip", pin: state.pin, rowIndex: rowIndex });
+    if (res.status === "ok") {
+      await loadTrips();
+    } else {
+      alert(res.message || "Не удалось удалить запись");
+    }
+  } catch (e) {
+    alert("Ошибка сети при удалении");
+  }
 }
 
 async function loadTrips() {
@@ -573,7 +607,6 @@ function renderTrips() {
     list = list.filter(t => t.employee === flt);
   }
 
-  // Подсчет сводки за текущий месяц
   let mZp = 0, mSut = 0, mTrips = 0, mJoints = 0, mSutDays = 0;
   list.forEach(t => {
     if (t.date.endsWith(curMonthSuffix)) {
@@ -596,20 +629,26 @@ function renderTrips() {
     return;
   }
 
-  box.innerHTML = list.slice(0, 40).map(t => `
+  const canDel = state.role !== "director";
+  box.innerHTML = list.slice(0, 50).map(t => `
     <div class="item">
       <div class="item-h">
         <span>${t.date} • ${t.employee}</span>
         <span style="color:#F97316">${t.totalZp.toLocaleString("ru-RU")} ₽</span>
       </div>
+      ${t.objectNote ? `<div style="color:#FDBA74;font-weight:600;margin-bottom:3px">📍 ${t.objectNote}</div>` : ""}
       <div style="color:#D1D5DB">Пробег: ${t.km} км (${t.days || 1} дн.) • Стыки: ${t.jointsDesc || "нет"}</div>
       <div>
         ${t.warehousePay > 0 ? `<span class="badge">Склад: ${t.warehousePay} ₽</span>` : ""}
+        ${t.extraPay > 0 ? `<span class="badge">Доплата: ${t.extraPay} ₽</span>` : ""}
         ${t.sut > 0 ? `<span class="badge">Суточные: ${t.sut} ₽</span>` : ""}
-        ${t.pereklad ? `<span class="badge">Переклад</span>` : ""}
         ${t.demontazh ? `<span class="badge">Демонтаж ≤30м</span>` : ""}
       </div>
-      ${t.photoUrl ? `<a href="${t.photoUrl}" target="_blank" class="photo-lnk">📷 Открыть фотоотчет</a>` : ""}
+      ${(t.photoUrl || (canDel && t.rowIndex)) ? `
+      <div class="item-f">
+        <div>${t.photoUrl ? `<a href="${t.photoUrl}" target="_blank" class="photo-lnk">📷 Фотоотчет</a>` : ""}</div>
+        ${(canDel && t.rowIndex) ? `<button type="button" class="btn-rm" onclick="deleteTrip(${t.rowIndex},'${t.date}','${t.employee}')">🗑 Удалить</button>` : ""}
+      </div>` : ""}
     </div>
   `).join("");
 }
@@ -642,5 +681,4 @@ async function sendOrder() {
 renderJoints();
 </script>
 </body>
-</html>
 </html>
