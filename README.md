@@ -64,7 +64,7 @@ textarea{min-height:68px;resize:vertical}
 .msg{padding:10px;border-radius:10px;font-size:13px;font-weight:600;margin-top:10px;text-align:center}
 .msg.ok{background:rgba(16,185,129,.18);color:#6EE7B7;border:1px solid #059669}
 .msg.err{background:rgba(239,68,68,.18);color:#FCA5A5;border:1px solid #DC2626}
-.ver{text-align:center;font-size:11px;color:#6B7280;margin-top:14px}
+.ver-footer{text-align:center;font-size:11px;color:#6B7280;margin-top:14px}
 </style>
 </head>
 <body>
@@ -87,14 +87,16 @@ textarea{min-height:68px;resize:vertical}
     <button class="btn-out hid" id="btnLogout" onclick="logout()">Выйти / ПИН</button>
   </div>
 
+  <!-- ВХОД ПО ПИН-КОДУ -->
   <div class="card" id="loginCard">
     <div class="card-h">Вход в личный кабинет</div>
     <label class="lbl">Введите ваш 4-значный ПИН-код</label>
-    <input type="password" inputmode="numeric" maxlength="4" id="pinInput" placeholder="••••">
+    <input type="password" inputmode="numeric" maxlength="4" id="pinInput" placeholder="••••" onkeydown="if(event.key==='Enter')doLogin()">
     <button class="btn-main" id="btnLogin" onclick="doLogin()">Войти</button>
     <div id="loginMsg"></div>
   </div>
 
+  <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
   <div id="appArea" class="hid">
     <div class="stat-grid">
       <div class="stat">
@@ -107,16 +109,19 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
 
+    <!-- ВКЛАДКИ АДМИНА -->
     <div class="tabs hid" id="adminTabs">
       <div class="tab act" id="tabWork" onclick="switchTab('work')">Учет и выезды</div>
       <div class="tab" id="tabOrder" onclick="switchTab('order')">Назначить наряд</div>
     </div>
 
+    <!-- БЛОК АКТИВНЫХ НАРЯДОВ -->
     <div id="ordersSection" class="hid">
       <div class="card-h" style="padding:0 2px"><span>📋 Активные наряды</span><span class="badge" id="ordersCount">0</span></div>
       <div id="ordersList"></div>
     </div>
 
+    <!-- ВКЛАДКА УЧЕТА ВЫЕЗДОВ -->
     <div id="workSection">
       <div class="card" id="formCard">
         <div class="card-h">Новая запись о работе</div>
@@ -210,6 +215,7 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
 
+    <!-- ВКЛАДКА НАЗНАЧЕНИЯ НАРЯДА (АДМИН) -->
     <div id="orderSection" class="hid">
       <div class="card">
         <div class="card-h">Новый наряд на выезд</div>
@@ -217,31 +223,31 @@ textarea{min-height:68px;resize:vertical}
         <div class="crew-grid" id="crewGrid"></div>
 
         <label class="lbl">Дата и время сбора / выезда</label>
-        <input type="text" id="ordDate" placeholder="12.12.26 к 10:00, от Аверсники">
+        <input type="text" id="ordDate" placeholder="Например: 15.12.26 к 10:00, от Аверсники">
 
         <label class="lbl">Заказчик / Объект</label>
-        <input type="text" id="ordLoc" placeholder="Неруд прогресс">
+        <input type="text" id="ordLoc" placeholder="Например: АЛЬФА-ГРУПП">
 
         <label class="lbl">Ссылка на Яндекс.Карты</label>
-        <input type="url" id="ordMap" placeholder="https://yandex.ru/maps...">
+        <input type="url" id="ordMap" placeholder="https://yandex.ru/maps/...">
 
         <label class="lbl">Контакт на объекте (телефон, имя)</label>
-        <input type="text" id="ordContact" placeholder="+7 985 255-07-03 Николай Николаевич">
+        <input type="text" id="ordContact" placeholder="Антон +7-926-870-76-97">
 
         <label class="lbl">Техника и машина</label>
-        <input type="text" id="ordEquip" placeholder="Пресс 1200, Машина 370">
+        <input type="text" id="ordEquip" placeholder="Машина 370, Пресс 1000">
 
         <label class="lbl">Лента с собой и стыки</label>
-        <textarea id="ordTask" placeholder="1. Лента 1000 EP500/4... Стыковка - 3 шт"></textarea>
+        <textarea id="ordTask" placeholder="Лента конвейерная 800 EP315/3 - 24,5 п.м., стыковка 3 шт"></textarea>
 
         <div class="row">
           <div class="col">
             <label class="lbl">Менеджер</label>
-            <input type="text" id="ordMgr" placeholder="Маркова Н.В.">
+            <input type="text" id="ordMgr" placeholder="Богутинский М.С.">
           </div>
           <div class="col">
             <label class="lbl">Пробег, КМ</label>
-            <input type="number" id="ordKm" placeholder="360">
+            <input type="number" id="ordKm" placeholder="84">
           </div>
         </div>
 
@@ -250,7 +256,7 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
   </div>
-  <div class="ver">Версия интерфейса: v26 (Fix Order Payload)</div>
+  <div class="ver-footer">Версия интерфейса: v29 (Verified URL + Full Fix)</div>
 </div>
 
 <script>
@@ -301,7 +307,10 @@ async function api(payload) {
 async function doLogin(auto = false) {
   const pin = document.getElementById("pinInput").value.trim();
   const msg = document.getElementById("loginMsg");
-  if (!pin) return;
+  if (!pin) {
+    msg.innerHTML = '<div class="msg err">Введите 4-значный ПИН-код</div>';
+    return;
+  }
   msg.innerHTML = '<div class="msg ok">Проверка доступа...</div>';
   try {
     const r = await api({ action: "login", pin: pin, maxUserId: state.maxUserId });
@@ -324,7 +333,7 @@ async function doLogin(auto = false) {
     setupRoleUI();
     await loadData();
   } catch (e) {
-    msg.innerHTML = '<div class="msg err">Ошибка сети. Попробуйте снова.</div>';
+    msg.innerHTML = '<div class="msg err">Ошибка сети при входе. Проверьте интернет или развертывание скрипта.</div>';
   }
 }
 
@@ -606,11 +615,11 @@ async function sendOrder() {
   const btn = document.getElementById("btnSendOrder");
   const msg = document.getElementById("orderMsg");
 
-  let crewList = state.selectedCrew.slice();
+  let crewList = [...state.selectedCrew];
   if (!crewList.length) {
-    document.querySelectorAll(".crew-item.selected").forEach(el => {
-      const n = el.getAttribute("data-emp") || el.textContent.replace("✓", "").trim();
-      if (n) crewList.push(n);
+    document.querySelectorAll("#crewGrid .crew-item.selected").forEach(el => {
+      const nm = el.getAttribute("data-emp") || el.innerText.replace("✓", "").trim();
+      if (nm) crewList.push(nm);
     });
   }
 
