@@ -64,6 +64,7 @@ textarea{min-height:68px;resize:vertical}
 .msg{padding:10px;border-radius:10px;font-size:13px;font-weight:600;margin-top:10px;text-align:center}
 .msg.ok{background:rgba(16,185,129,.18);color:#6EE7B7;border:1px solid #059669}
 .msg.err{background:rgba(239,68,68,.18);color:#FCA5A5;border:1px solid #DC2626}
+.ver{text-align:center;font-size:11px;color:#6B7280;margin-top:8px}
 </style>
 </head>
 <body>
@@ -165,35 +166,35 @@ textarea{min-height:68px;resize:vertical}
                 <div class="chk-s hid" id="subDem">Включено в выезд</div>
               </div>
             </div>
-            <div style="font-weight:800;color:var(--org2)">+3 500 ₽</div>
+            <span class="badge">+3 500 ₽</span>
           </div>
 
-          <div class="row" style="margin-top:8px">
+          <div class="row" style="margin-top:10px">
             <div class="col">
               <label class="lbl">Работа на складе, ₽</label>
-              <input type="number" inputmode="numeric" id="skladInput" placeholder="0" oninput="recalc()">
+              <input type="number" inputmode="decimal" id="skladInput" placeholder="0" oninput="recalc()">
             </div>
             <div class="col">
               <label class="lbl">Доп. доплаты, ₽</label>
-              <input type="number" inputmode="numeric" id="extraInput" placeholder="0" oninput="recalc()">
+              <input type="number" inputmode="decimal" id="extraInput" placeholder="0" oninput="recalc()">
             </div>
           </div>
 
           <label class="lbl">Фото выезда (необязательно)</label>
-          <input type="file" id="photoInput" accept="image/*" capture="environment" onchange="handlePhoto(this)">
-          <div id="photoStatus" style="font-size:12px;color:var(--ok);margin-top:4px"></div>
+          <input type="file" id="photoInput" accept="image/*" onchange="handlePhoto(this)">
+          <div id="photoStatus" style="font-size:12px;color:var(--org2);margin-top:4px"></div>
         </div>
 
-        <div style="background:#111318;border:1px solid var(--org);border-radius:12px;padding:12px;margin-top:14px">
+        <div style="margin-top:14px;padding:12px;background:#13161C;border-radius:10px;border:1px solid var(--brd)">
           <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--mut)">
-            <span>Дорога: <b style="color:#FFF" id="calcRoad">0 ₽</b></span>
-            <span>Стыки: <b style="color:#FFF" id="calcJoints">0 ₽</b></span>
+            <span>Дорога: <b id="calcRoad" style="color:#FFF">0 ₽</b></span>
+            <span>Стыки: <b id="calcJoints" style="color:#FFF">0 ₽</b></span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--brd)">
             <span style="font-weight:700">Итого за запись:</span>
-            <span style="font-size:22px;font-weight:900;color:var(--org2)" id="calcTotal">0 ₽</span>
+            <span style="font-size:20px;font-weight:800;color:var(--org2)" id="calcTotal">0 ₽</span>
           </div>
-          <div style="font-size:12px;color:#93C5FD;margin-top:2px" id="calcSutText">Суточные: 0 ₽</div>
+          <div style="font-size:12px;color:#6EE7B7;margin-top:4px" id="calcSutText">Суточные: 0 ₽</div>
         </div>
 
         <button type="button" class="btn-main" id="btnSave" onclick="saveTrip()">Сохранить и отправить</button>
@@ -205,7 +206,7 @@ textarea{min-height:68px;resize:vertical}
           <span>История записей</span>
           <select id="filterEmp" class="hid" style="width:auto;padding:5px 8px;font-size:12px" onchange="renderTrips()"></select>
         </div>
-        <div id="tripsList" style="color:var(--mut);font-size:13px">Загрузка...</div>
+        <div id="tripsList"><div style="color:var(--mut);font-size:13px">Загрузка...</div></div>
       </div>
     </div>
 
@@ -219,28 +220,28 @@ textarea{min-height:68px;resize:vertical}
         <input type="text" id="ordDate" placeholder="Например: 15.12.26 к 10:00, от Аверсники">
 
         <label class="lbl">Заказчик / Объект</label>
-        <input type="text" id="ordLoc" placeholder="Например: Неруд прогресс">
+        <input type="text" id="ordLoc" placeholder="Название предприятия">
 
         <label class="lbl">Ссылка на Яндекс.Карты</label>
-        <input type="url" id="ordMap" placeholder="https://yandex.ru/maps/...">
+        <input type="url" id="ordMap" placeholder="https://yandex.ru/maps...">
 
         <label class="lbl">Контакт на объекте (телефон, имя)</label>
-        <input type="text" id="ordContact" placeholder="+7 985 255-07-03 Николай Николаевич">
+        <input type="text" id="ordContact" placeholder="+7 900 000-00-00 Иван">
 
         <label class="lbl">Техника и машина</label>
         <input type="text" id="ordEquip" placeholder="Пресс 1200, Машина 370">
 
         <label class="lbl">Лента с собой и стыки</label>
-        <textarea id="ordTask" placeholder="Лента 1000 EP500/4 — 51,6 м/п, стыковка 3 шт."></textarea>
+        <textarea id="ordTask" placeholder="Ширина, метраж, количество стыков"></textarea>
 
         <div class="row">
           <div class="col">
             <label class="lbl">Менеджер</label>
-            <input type="text" id="ordMgr" placeholder="Маркова Н.В.">
+            <input type="text" id="ordMgr" placeholder="Фамилия И.О.">
           </div>
           <div class="col">
             <label class="lbl">Пробег, КМ</label>
-            <input type="number" id="ordKm" placeholder="360">
+            <input type="number" id="ordKm" placeholder="0">
           </div>
         </div>
 
@@ -248,6 +249,7 @@ textarea{min-height:68px;resize:vertical}
         <div id="orderMsg"></div>
       </div>
     </div>
+    <div class="ver">Версия интерфейса: v25 (Fix Crew Select)</div>
   </div>
 </div>
 
@@ -304,7 +306,7 @@ async function doLogin(auto = false) {
   try {
     const r = await api({ action: "login", pin: pin, maxUserId: state.maxUserId });
     if (r.status !== "ok") {
-      msg.innerHTML = '<div class="msg err">' + (r.message || "Неверный ПИН-код") + '</div>';
+      msg.innerHTML = `<div class="msg err">${r.message || "Неверный ПИН-код"}</div>`;
       if (auto) localStorage.removeItem("rt_pin");
       return;
     }
@@ -339,7 +341,7 @@ function setupRoleUI() {
     document.getElementById("adminTabs").classList.remove("hid");
     document.getElementById("adminEmpWrap").classList.remove("hid");
     const sel = document.getElementById("empSelect");
-    sel.innerHTML = state.employees.map(e => '<option value="' + e + '">' + e + '</option>').join("");
+    sel.innerHTML = state.employees.map(e => `<option value="${e}">${e}</option>`).join("");
     buildCrewGrid();
   }
 
@@ -352,7 +354,7 @@ function setupRoleUI() {
     document.getElementById("lblStatSut").textContent = "Суточные бригады";
     const flt = document.getElementById("filterEmp");
     flt.classList.remove("hid");
-    flt.innerHTML = '<option value="ALL">Все сотрудники</option>' + state.employees.map(e => '<option value="' + e + '">' + e + '</option>').join("");
+    flt.innerHTML = '<option value="ALL">Все сотрудники</option>' + state.employees.map(e => `<option value="${e}">${e}</option>`).join("");
   }
 }
 
@@ -365,19 +367,21 @@ function switchTab(t) {
 
 function buildCrewGrid() {
   const grid = document.getElementById("crewGrid");
-  grid.innerHTML = state.employees.map(name => {
+  grid.innerHTML = state.employees.map((name, idx) => {
     const sel = state.selectedCrew.includes(name);
-    return '<div class="crew-item ' + (sel ? "selected" : "") + '" onclick="toggleCrew(\'' + name + '\')">' +
-      '<div class="crew-dot">✓</div>' +
-      '<div class="crew-name">' + name + '</div>' +
-      '</div>';
+    return `<div class="crew-item ${sel ? "selected" : ""}" data-emp="${name}" onclick="toggleCrewIdx(${idx})">
+      <div class="crew-dot">✓</div>
+      <div class="crew-name">${name}</div>
+    </div>`;
   }).join("");
-  document.getElementById("crewBadge").textContent = "Выбрано: " + state.selectedCrew.length;
+  document.getElementById("crewBadge").textContent = `Выбрано: ${state.selectedCrew.length}`;
 }
 
-function toggleCrew(name) {
-  const idx = state.selectedCrew.indexOf(name);
-  if (idx >= 0) state.selectedCrew.splice(idx, 1);
+function toggleCrewIdx(idx) {
+  const name = state.employees[idx];
+  if (!name) return;
+  const pos = state.selectedCrew.indexOf(name);
+  if (pos >= 0) state.selectedCrew.splice(pos, 1);
   else state.selectedCrew.push(name);
   buildCrewGrid();
 }
@@ -411,51 +415,49 @@ function updJoint(i, key, val) {
 function renderJoints() {
   const box = document.getElementById("jointsList");
   const totalQ = state.joints.reduce((s, j) => s + j.qty, 0);
-  document.getElementById("jTotalBadge").textContent = totalQ + " шт.";
+  document.getElementById("jTotalBadge").textContent = `${totalQ} шт.`;
 
   if (!state.joints.length) {
-    box.innerHTML = '<div style="font-size:12px;color:var(--mut);margin-top:4px">Нажмите «+» справа, чтобы добавить стык</div>';
+    box.innerHTML = '<div style="font-size:12px;color:var(--mut);padding:6px 0">Нажмите «+» справа, чтобы добавить стык</div>';
     return;
   }
 
-  box.innerHTML = state.joints.map((j, i) => {
-    const opts = Object.entries(BELT_RATES).map(([w, r]) =>
-      '<option value="' + w + '" ' + (j.width == w ? "selected" : "") + '>' + w + ' мм (' + r + ' ₽)</option>'
-    ).join("");
-
-    return '<div class="j-item">' +
-      '<div class="j-top">' +
-        '<span style="font-weight:800;font-size:13px;color:var(--org2)">Стык #' + (i + 1) + '</span>' +
-        '<button type="button" class="j-del" onclick="removeJoint(' + i + ')">✕ Удалить</button>' +
-      '</div>' +
-      '<div class="row">' +
-        '<div class="col">' +
-          '<label class="lbl">Ширина ленты</label>' +
-          '<select onchange="updJoint(' + i + ',\'width\',this.value)">' + opts + '</select>' +
-        '</div>' +
-        '<div class="col">' +
-          '<label class="lbl">Количество</label>' +
-          '<div class="cnt-box">' +
-            '<button type="button" class="cnt-b" onclick="updJoint(' + i + ',\'qty\',-1)">−</button>' +
-            '<span class="cnt-v">' + j.qty + '</span>' +
-            '<button type="button" class="cnt-b" onclick="updJoint(' + i + ',\'qty\',1)">+</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="chk ' + (j.per ? "on" : "") + '" onclick="updJoint(' + i + ',\'per\')">' +
-        '<div class="chk-l"><div class="box">✓</div><div><div class="chk-t">Переклад (+1 500 ₽/шт)</div>' + (j.per ? '<div class="chk-s">Добавлено к этому стыку</div>' : '') + '</div></div>' +
-        '<div style="font-weight:700;font-size:13px">+' + (1500 * j.qty).toLocaleString() + ' ₽</div>' +
-      '</div>' +
-      '<div class="chk ' + (j.night ? "on" : "") + '" onclick="updJoint(' + i + ',\'night\')">' +
-        '<div class="chk-l"><div class="box">✓</div><div><div class="chk-t">Ночной стык (+2 500 ₽/шт)</div>' + (j.night ? '<div class="chk-s">Добавлено к этому стыку</div>' : '') + '</div></div>' +
-        '<div style="font-weight:700;font-size:13px">+' + (2500 * j.qty).toLocaleString() + ' ₽</div>' +
-      '</div>' +
-      '<div class="chk ' + (j.wknd ? "on" : "") + '" onclick="updJoint(' + i + ',\'wknd\')">' +
-        '<div class="chk-l"><div class="box">✓</div><div><div class="chk-t">Выходной стык (+2 500 ₽/шт)</div>' + (j.wknd ? '<div class="chk-s">Добавлено к этому стыку</div>' : '') + '</div></div>' +
-        '<div style="font-weight:700;font-size:13px">+' + (2500 * j.qty).toLocaleString() + ' ₽</div>' +
-      '</div>' +
-    '</div>';
-  }).join("");
+  box.innerHTML = state.joints.map((j, i) => `
+    <div class="j-item">
+      <div class="j-top">
+        <span style="font-weight:700;font-size:13px;color:var(--org2)">Стык #${i + 1}</span>
+        <button type="button" class="j-del" onclick="removeJoint(${i})">✕ Удалить</button>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label class="lbl">Ширина ленты</label>
+          <select onchange="updJoint(${i},'width',this.value)">
+            ${Object.entries(BELT_RATES).map(([w, r]) => `<option value="${w}" ${j.width==w?"selected":""}>${w} мм (${r} ₽)</option>`).join("")}
+          </select>
+        </div>
+        <div class="col">
+          <label class="lbl">Количество</label>
+          <div class="cnt-box">
+            <button type="button" class="cnt-b" onclick="updJoint(${i},'qty',-1)">−</button>
+            <span class="cnt-v">${j.qty}</span>
+            <button type="button" class="cnt-b" onclick="updJoint(${i},'qty',1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="chk ${j.per?"on":""}" onclick="updJoint(${i},'per')">
+        <div class="chk-l"><div class="box">✓</div><div><div class="chk-t">Переклад (+1 500 ₽/шт)</div>${j.per?'<div class="chk-s">Добавлено к этому стыку</div>':''}</div></div>
+        <span class="badge">+${(1500*j.qty).toLocaleString()} ₽</span>
+      </div>
+      <div class="chk ${j.night?"on":""}" onclick="updJoint(${i},'night')">
+        <div class="chk-l"><div class="box">✓</div><div><div class="chk-t">Ночной стык (+2 500 ₽/шт)</div>${j.night?'<div class="chk-s">Добавлено к этому стыку</div>':''}</div></div>
+        <span class="badge">+${(2500*j.qty).toLocaleString()} ₽</span>
+      </div>
+      <div class="chk ${j.wknd?"on":""}" onclick="updJoint(${i},'wknd')">
+        <div class="chk-l"><div class="box">✓</div><div><div class="chk-t">Выходной стык (+2 500 ₽/шт)</div>${j.wknd?'<div class="chk-s">Добавлено к этому стыку</div>':''}</div></div>
+        <span class="badge">+${(2500*j.qty).toLocaleString()} ₽</span>
+      </div>
+    </div>
+  `).join("");
 }
 
 function toggleMainChk(k) {
@@ -483,7 +485,7 @@ function recalc() {
     if (j.per) { perCount += j.qty; tags.push("Перекл."); }
     if (j.night) { nightCount += j.qty; tags.push("Ночн."); }
     if (j.wknd) { wkndCount += j.qty; tags.push("Вых."); }
-    descArr.push(j.width + "мм×" + j.qty + (tags.length ? "[" + tags.join(",") + "]" : ""));
+    descArr.push(`${j.width}мм×${j.qty}${tags.length ? "["+tags.join(",")+"]" : ""}`);
   });
 
   const perPay = perCount * 1500;
@@ -497,10 +499,10 @@ function recalc() {
   const totalZp = roadPay + totalJointsAll + demPay + skladPay + extraPay;
   const sut = km > 299.99 ? state.days * 1400 : 0;
 
-  document.getElementById("calcRoad").textContent = roadPay.toLocaleString() + " ₽";
-  document.getElementById("calcJoints").textContent = totalJointsAll.toLocaleString() + " ₽";
-  document.getElementById("calcTotal").textContent = totalZp.toLocaleString() + " ₽";
-  document.getElementById("calcSutText").textContent = "Суточные (" + state.days + " дн.): " + sut.toLocaleString() + " ₽";
+  document.getElementById("calcRoad").textContent = `${roadPay.toLocaleString()} ₽`;
+  document.getElementById("calcJoints").textContent = `${totalJointsAll.toLocaleString()} ₽`;
+  document.getElementById("calcTotal").textContent = `${totalZp.toLocaleString()} ₽`;
+  document.getElementById("calcSutText").textContent = `Суточные (${state.days} дн.): ${sut.toLocaleString()} ₽`;
 
   return {
     km, kmRate, roadPay, jointsQty, jointsBase,
@@ -542,7 +544,7 @@ async function saveTrip() {
   if (!rawDate) { msg.innerHTML = '<div class="msg err">Укажите дату выезда</div>'; return; }
 
   const parts = rawDate.split("-");
-  const dateRu = parts[2] + "." + parts[1] + "." + parts[0];
+  const dateRu = `${parts[2]}.${parts[1]}.${parts[0]}`;
   const emp = state.role === "admin" ? document.getElementById("empSelect").value : state.employee;
   const obj = document.getElementById("objInput").value.trim();
 
@@ -594,7 +596,7 @@ async function saveTrip() {
       recalc();
       await loadData();
     } else {
-      msg.innerHTML = '<div class="msg err">' + (r.message || "Ошибка сохранения") + '</div>';
+      msg.innerHTML = `<div class="msg err">${r.message || "Ошибка сохранения"}</div>`;
     }
   } catch (e) {
     msg.innerHTML = '<div class="msg err">Ошибка соединения с сервером</div>';
@@ -605,7 +607,12 @@ async function saveTrip() {
 async function sendOrder() {
   const btn = document.getElementById("btnSendOrder");
   const msg = document.getElementById("orderMsg");
-  if (!state.selectedCrew.length) {
+
+  // Собираем выбранных сотрудников как из state.selectedCrew, так и из DOM
+  const domSelected = Array.from(document.querySelectorAll(".crew-item.selected")).map(el => el.getAttribute("data-emp") || el.innerText.replace("✓", "").trim());
+  const finalCrew = state.selectedCrew.length ? state.selectedCrew : domSelected;
+
+  if (!finalCrew.length) {
     msg.innerHTML = '<div class="msg err">Выберите хотя бы одного сотрудника</div>';
     return;
   }
@@ -623,7 +630,7 @@ async function sendOrder() {
     const r = await api({
       action: "send_order",
       pin: state.pin,
-      crew: state.selectedCrew,
+      crew: finalCrew,
       orderDate: orderDate,
       location: location,
       mapUrl: document.getElementById("ordMap").value.trim(),
@@ -635,13 +642,13 @@ async function sendOrder() {
     });
 
     if (r.status === "ok") {
-      msg.innerHTML = '<div class="msg ok">✅ Наряд отправлен! (' + (r.delivery || "Готово") + ')</div>';
+      msg.innerHTML = `<div class="msg ok">✅ Наряд отправлен! (${r.delivery || "Готово"})</div>`;
       state.selectedCrew = [];
       buildCrewGrid();
       ["ordDate","ordLoc","ordMap","ordContact","ordEquip","ordTask","ordMgr","ordKm"].forEach(id => document.getElementById(id).value = "");
       await loadData();
     } else {
-      msg.innerHTML = '<div class="msg err">' + (r.message || "Ошибка отправки") + '</div>';
+      msg.innerHTML = `<div class="msg err">${r.message || "Ошибка отправки"}</div>`;
     }
   } catch (e) {
     msg.innerHTML = '<div class="msg err">Ошибка сети</div>';
@@ -671,22 +678,22 @@ function renderOrders() {
     return;
   }
   sec.classList.remove("hid");
-  list.innerHTML = state.orders.map((o, idx) =>
-    '<div class="ord-card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center">' +
-        '<b style="color:var(--org2);font-size:15px">' + (o.location || "Выезд") + '</b>' +
-        '<span class="badge">' + o.orderDate + '</span>' +
-      '</div>' +
-      '<div class="ord-row">👷 Бригада: <b>' + o.crew + '</b></div>' +
-      (o.equipment ? '<div class="ord-row">🚛 Техника: <b>' + o.equipment + '</b></div>' : '') +
-      (o.task ? '<div class="ord-row">🔧 Задача: ' + o.task + '</div>' : '') +
-      (o.contact ? '<div class="ord-row">📞 Контакт: <b>' + o.contact + '</b></div>' : '') +
-      (o.manager ? '<div class="ord-row">👤 Менеджер: ' + o.manager + '</div>' : '') +
-      (o.planKm ? '<div class="ord-row">🚗 Пробег: <b>' + o.planKm + ' км</b></div>' : '') +
-      (o.mapUrl ? '<div class="ord-row"><a href="' + o.mapUrl + '" target="_blank" style="color:#60A5FA;font-weight:700">🗺 Открыть Яндекс.Карты ↗</a></div>' : '') +
-      (state.role !== "director" ? '<button type="button" class="btn-sec" onclick="fillFromOrder(' + idx + ')">Заполнить отчет по наряду</button>' : '') +
-    '</div>'
-  ).join("");
+  list.innerHTML = state.orders.map((o, idx) => `
+    <div class="ord-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="color:var(--org2);font-size:15px">${o.location || "Выезд"}</b>
+        <span class="badge">${o.orderDate}</span>
+      </div>
+      <div class="ord-row">👷 Бригада: <b>${o.crew}</b></div>
+      ${o.equipment ? `<div class="ord-row">🚛 Техника: <b>${o.equipment}</b></div>` : ""}
+      ${o.task ? `<div class="ord-row">🔧 Задача: ${o.task}</div>` : ""}
+      ${o.contact ? `<div class="ord-row">📞 Контакт: <b>${o.contact}</b></div>` : ""}
+      ${o.manager ? `<div class="ord-row">👤 Менеджер: ${o.manager}</div>` : ""}
+      ${o.planKm ? `<div class="ord-row">🚗 Пробег: <b>${o.planKm} км</b></div>` : ""}
+      ${o.mapUrl ? `<div class="ord-row"><a href="${o.mapUrl}" target="_blank" style="color:#60A5FA;font-weight:700;text-decoration:none">🗺 Открыть Яндекс.Карты ↗</a></div>` : ""}
+      ${state.role !== "director" ? `<button type="button" class="btn-sec" onclick="fillFromOrder(${idx})">Заполнить отчет по наряду</button>` : ""}
+    </div>
+  `).join("");
 }
 
 function fillFromOrder(idx) {
@@ -698,7 +705,7 @@ function fillFromOrder(idx) {
   const m = String(o.orderDate || "").match(/(\d{2})\.(\d{2})\.(\d{2,4})/);
   if (m) {
     const yr = m[3].length === 2 ? "20" + m[3] : m[3];
-    document.getElementById("dateInput").value = yr + "-" + m[2] + "-" + m[1];
+    document.getElementById("dateInput").value = `${yr}-${m[2]}-${m[1]}`;
   }
   recalc();
   document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
@@ -719,31 +726,31 @@ function renderTrips() {
     return true;
   });
 
-  document.getElementById("statZp").textContent = sumZp.toLocaleString() + " ₽";
-  document.getElementById("statSut").textContent = sumSut.toLocaleString() + " ₽";
+  document.getElementById("statZp").textContent = `${sumZp.toLocaleString()} ₽`;
+  document.getElementById("statSut").textContent = `${sumSut.toLocaleString()} ₽`;
 
   if (!filtered.length) {
-    box.innerHTML = '<div>Записей пока нет</div>';
+    box.innerHTML = '<div style="color:var(--mut);font-size:13px">Записей пока нет</div>';
     return;
   }
 
-  box.innerHTML = filtered.map(t =>
-    '<div class="trip-it">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center">' +
-        '<div><b>' + t.date + '</b> · <span style="color:var(--org2);font-weight:700">' + t.employee + '</span></div>' +
-        '<div style="font-weight:800;color:#FFF">' + Number(t.totalZp).toLocaleString() + ' ₽</div>' +
-      '</div>' +
-      (t.objectName ? '<div style="font-size:12px;color:#E5E7EB;margin-top:2px">📍 ' + t.objectName + '</div>' : '') +
-      '<div style="font-size:12px;color:var(--mut);margin-top:3px">' +
-        t.km + ' км · ' + (t.days || 1) + ' дн. · Стыков: ' + (t.jointsCount || 0) + ' шт.' +
-        (Number(t.sut) > 0 ? ' · Суточные: ' + t.sut + ' ₽' : '') +
-      '</div>' +
-      '<div style="display:flex;gap:10px;align-items:center;margin-top:6px">' +
-        (t.photoUrl ? '<a href="' + t.photoUrl + '" target="_blank" style="color:#60A5FA;font-size:12px;font-weight:700">📷 Фото</a>' : '') +
-        (state.role !== "director" && t.recordId ? '<button type="button" class="j-del" onclick="delTrip(\'' + t.recordId + '\')">🗑 Удалить</button>' : '') +
-      '</div>' +
-    '</div>'
-  ).join("");
+  box.innerHTML = filtered.map(t => `
+    <div class="trip-it">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>${t.date}</b> · <span style="color:var(--org2);font-weight:700">${t.employee}</span></div>
+        <div style="font-weight:800;color:#FFF">${Number(t.totalZp).toLocaleString()} ₽</div>
+      </div>
+      ${t.objectName ? `<div style="font-size:13px;color:#E5E7EB;margin-top:2px">📍 ${t.objectName}</div>` : ""}
+      <div style="font-size:12px;color:var(--mut);margin-top:3px">
+        ${t.km} км · ${t.days || 1} дн. · Стыков: ${t.jointsCount || 0} шт.
+        ${Number(t.sut) > 0 ? ` · Суточные: ${t.sut} ₽` : ""}
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+        ${t.photoUrl ? `<a href="${t.photoUrl}" target="_blank" style="font-size:12px;color:#60A5FA;text-decoration:none;font-weight:700">📷 Фото</a>` : ""}
+        ${state.role !== "director" && t.recordId ? `<button type="button" class="j-del" onclick="delTrip('${t.recordId}')">🗑 Удалить</button>` : ""}
+      </div>
+    </div>
+  `).join("");
 }
 
 async function delTrip(id) {
