@@ -37,7 +37,8 @@ textarea{min-height:68px;resize:vertical}
 .btn-plus{width:34px;height:34px;border-radius:9px;border:none;background:var(--org);color:#FFF;font-size:22px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .j-item{background:#13161C;border:1px solid #4B5563;border-radius:12px;padding:12px;margin-top:10px}
 .j-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.j-del{background:#3F1D1D;color:#FCA5A5;border:1px solid #7F1D1D;border-radius:7px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.j-del{background:#3F1D1D;color:#FCA5A5;border:1px solid #7F1D1D;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.j-edit{background:#1E293B;color:#93C5FD;border:1px solid #3B82F6;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
 .chk{display:flex;align-items:center;justify-content:space-between;background:var(--inp);border:1px solid #4B5563;border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;user-select:none}
 .chk.on{border-color:var(--org2);background:rgba(217,65,0,.16)}
 .chk-l{display:flex;align-items:center;gap:10px}
@@ -53,6 +54,7 @@ textarea{min-height:68px;resize:vertical}
 .crew-name{font-size:13px;font-weight:700;color:#FFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn-main{width:100%;padding:14px;border-radius:12px;border:none;background:var(--org);color:#FFF;font-size:16px;font-weight:800;cursor:pointer;margin-top:12px}
 .btn-main:disabled{opacity:.5}
+.btn-cancel{width:100%;padding:12px;border-radius:12px;border:1px solid #4B5563;background:#262A34;color:#FFF;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
 .btn-sec{width:100%;padding:10px;border-radius:10px;border:1px solid var(--org2);background:rgba(217,65,0,.15);color:#FFF;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
 .ord-card{background:#14171F;border:1.5px solid var(--org);border-radius:12px;padding:12px;margin-bottom:10px}
 .ord-row{font-size:13px;color:#E5E7EB;margin-top:4px}
@@ -60,11 +62,12 @@ textarea{min-height:68px;resize:vertical}
 .trip-it{border-bottom:1px solid var(--brd);padding:10px 0}
 .trip-it:last-child{border-bottom:none}
 .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#262A34;color:#FDBA74}
+.edit-banner{background:rgba(59,130,246,.18);border:1px solid #3B82F6;color:#93C5FD;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .hid{display:none!important}
 .msg{padding:10px;border-radius:10px;font-size:13px;font-weight:600;margin-top:10px;text-align:center}
 .msg.ok{background:rgba(16,185,129,.18);color:#6EE7B7;border:1px solid #059669}
 .msg.err{background:rgba(239,68,68,.18);color:#FCA5A5;border:1px solid #DC2626}
-.ver-footer{text-align:center;font-size:11px;color:#6B7280;margin-top:14px}
+.ver{text-align:center;font-size:11px;color:#6B7280;margin-top:14px}
 </style>
 </head>
 <body>
@@ -87,7 +90,6 @@ textarea{min-height:68px;resize:vertical}
     <button class="btn-out hid" id="btnLogout" onclick="logout()">Выйти / ПИН</button>
   </div>
 
-  <!-- ВХОД ПО ПИН-КОДУ -->
   <div class="card" id="loginCard">
     <div class="card-h">Вход в личный кабинет</div>
     <label class="lbl">Введите ваш 4-значный ПИН-код</label>
@@ -96,7 +98,6 @@ textarea{min-height:68px;resize:vertical}
     <div id="loginMsg"></div>
   </div>
 
-  <!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
   <div id="appArea" class="hid">
     <div class="stat-grid">
       <div class="stat">
@@ -109,22 +110,24 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
 
-    <!-- ВКЛАДКИ АДМИНА -->
     <div class="tabs hid" id="adminTabs">
       <div class="tab act" id="tabWork" onclick="switchTab('work')">Учет и выезды</div>
       <div class="tab" id="tabOrder" onclick="switchTab('order')">Назначить наряд</div>
     </div>
 
-    <!-- БЛОК АКТИВНЫХ НАРЯДОВ -->
     <div id="ordersSection" class="hid">
       <div class="card-h" style="padding:0 2px"><span>📋 Активные наряды</span><span class="badge" id="ordersCount">0</span></div>
       <div id="ordersList"></div>
     </div>
 
-    <!-- ВКЛАДКА УЧЕТА ВЫЕЗДОВ -->
     <div id="workSection">
       <div class="card" id="formCard">
-        <div class="card-h">Новая запись о работе</div>
+        <div class="edit-banner hid" id="editBanner">
+          <span>✏️ Редактирование записи</span>
+          <span style="text-decoration:underline;cursor:pointer" onclick="cancelEdit()">Отмена</span>
+        </div>
+
+        <div class="card-h" id="formTitle">Новая запись о работе</div>
 
         <div id="adminEmpWrap" class="hid">
           <label class="lbl">Сотрудник</label>
@@ -203,6 +206,7 @@ textarea{min-height:68px;resize:vertical}
         </div>
 
         <button class="btn-main" id="btnSave" onclick="saveTrip()">Сохранить и отправить</button>
+        <button type="button" class="btn-cancel hid" id="btnCancelEdit" onclick="cancelEdit()">Отменить редактирование</button>
         <div id="saveMsg"></div>
       </div>
 
@@ -215,7 +219,6 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
 
-    <!-- ВКЛАДКА НАЗНАЧЕНИЯ НАРЯДА (АДМИН) -->
     <div id="orderSection" class="hid">
       <div class="card">
         <div class="card-h">Новый наряд на выезд</div>
@@ -223,31 +226,31 @@ textarea{min-height:68px;resize:vertical}
         <div class="crew-grid" id="crewGrid"></div>
 
         <label class="lbl">Дата и время сбора / выезда</label>
-        <input type="text" id="ordDate" placeholder="Например: 15.12.26 к 10:00, от Аверсники">
+        <input type="text" id="ordDate" placeholder="16.12.26 к 10:00, от Аверсники">
 
         <label class="lbl">Заказчик / Объект</label>
-        <input type="text" id="ordLoc" placeholder="Например: АЛЬФА-ГРУПП">
+        <input type="text" id="ordLoc" placeholder="Неруд прогресс">
 
         <label class="lbl">Ссылка на Яндекс.Карты</label>
         <input type="url" id="ordMap" placeholder="https://yandex.ru/maps/...">
 
         <label class="lbl">Контакт на объекте (телефон, имя)</label>
-        <input type="text" id="ordContact" placeholder="Антон +7-926-870-76-97">
+        <input type="text" id="ordContact" placeholder="+7 985 255-07-03 Николай Николаевич">
 
         <label class="lbl">Техника и машина</label>
-        <input type="text" id="ordEquip" placeholder="Машина 370, Пресс 1000">
+        <input type="text" id="ordEquip" placeholder="Пресс 1200, Машина 370">
 
         <label class="lbl">Лента с собой и стыки</label>
-        <textarea id="ordTask" placeholder="Лента конвейерная 800 EP315/3 - 24,5 п.м., стыковка 3 шт"></textarea>
+        <textarea id="ordTask" placeholder="Лента 1000 EP500/4 - 51,6 м/п. Стыковка - 3 шт"></textarea>
 
         <div class="row">
           <div class="col">
             <label class="lbl">Менеджер</label>
-            <input type="text" id="ordMgr" placeholder="Богутинский М.С.">
+            <input type="text" id="ordMgr" placeholder="Маркова Н.В.">
           </div>
           <div class="col">
             <label class="lbl">Пробег, КМ</label>
-            <input type="number" id="ordKm" placeholder="84">
+            <input type="number" id="ordKm" placeholder="360">
           </div>
         </div>
 
@@ -256,7 +259,7 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
   </div>
-  <div class="ver-footer">Версия интерфейса: v29 (Verified URL + Full Fix)</div>
+  <div class="ver">Версия интерфейса: v30 (Edit Trip + Full Sync)</div>
 </div>
 
 <script>
@@ -275,6 +278,8 @@ let state = {
   joints: [],
   selectedCrew: [],
   photoBase64: "",
+  existingPhotoUrl: "",
+  editingRecordId: "",
   trips: [],
   orders: []
 };
@@ -307,10 +312,7 @@ async function api(payload) {
 async function doLogin(auto = false) {
   const pin = document.getElementById("pinInput").value.trim();
   const msg = document.getElementById("loginMsg");
-  if (!pin) {
-    msg.innerHTML = '<div class="msg err">Введите 4-значный ПИН-код</div>';
-    return;
-  }
+  if (!pin) return;
   msg.innerHTML = '<div class="msg ok">Проверка доступа...</div>';
   try {
     const r = await api({ action: "login", pin: pin, maxUserId: state.maxUserId });
@@ -333,7 +335,7 @@ async function doLogin(auto = false) {
     setupRoleUI();
     await loadData();
   } catch (e) {
-    msg.innerHTML = '<div class="msg err">Ошибка сети при входе. Проверьте интернет или развертывание скрипта.</div>';
+    msg.innerHTML = '<div class="msg err">Ошибка сети. Попробуйте снова.</div>';
   }
 }
 
@@ -378,7 +380,7 @@ function buildCrewGrid() {
   const grid = document.getElementById("crewGrid");
   grid.innerHTML = state.employees.map(name => {
     const sel = state.selectedCrew.includes(name);
-    return `<div class="crew-item ${sel ? "selected" : ""}" data-emp="${name}" onclick="toggleCrew('${name}')">
+    return `<div class="crew-item ${sel ? "selected" : ""}" data-name="${name}" onclick="toggleCrew('${name}')">
       <div class="crew-dot">✓</div>
       <div class="crew-name">${name}</div>
     </div>`;
@@ -536,11 +538,104 @@ function handlePhoto(inp) {
       c.width = w; c.height = h;
       c.getContext("2d").drawImage(img, 0, 0, w, h);
       state.photoBase64 = c.toDataURL("image/jpeg", 0.75);
-      document.getElementById("photoStatus").textContent = "✅ Фото готово к отправке";
+      document.getElementById("photoStatus").textContent = "✅ Новое фото готово к отправке";
     };
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
+}
+
+function startEdit(idx) {
+  const t = state.trips[idx];
+  if (!t) return;
+  state.editingRecordId = t.recordId;
+  state.existingPhotoUrl = t.photoUrl || "";
+  state.photoBase64 = "";
+
+  switchTab("work");
+  document.getElementById("editBanner").classList.remove("hid");
+  document.getElementById("formTitle").textContent = "Изменение записи";
+  document.getElementById("btnSave").textContent = "Сохранить изменения";
+  document.getElementById("btnCancelEdit").classList.remove("hid");
+
+  if (state.role === "admin") {
+    document.getElementById("empSelect").value = t.employee;
+  }
+  document.getElementById("objInput").value = t.objectName || "";
+
+  const m = String(t.date || "").match(/(\d{2})\.(\d{2})\.(\d{4})/);
+  if (m) document.getElementById("dateInput").value = `${m[3]}-${m[2]}-${m[1]}`;
+
+  state.days = Math.max(1, Number(t.days) || 1);
+  document.getElementById("daysVal").textContent = state.days;
+  document.getElementById("kmInput").value = t.km || "";
+
+  state.dem = (t.demontazh === "+" || Number(t.demPay) > 0);
+  document.getElementById("chkDem").classList.toggle("on", state.dem);
+  document.getElementById("subDem").classList.toggle("hid", !state.dem);
+
+  document.getElementById("skladInput").value = t.skladPay || "";
+  document.getElementById("extraInput").value = t.extraPay || "";
+  document.getElementById("photoInput").value = "";
+  document.getElementById("photoStatus").textContent = state.existingPhotoUrl ? "📷 Сохранено прошлое фото (выберите файл, чтобы заменить)" : "";
+
+  if (Array.isArray(t.jointsList) && t.jointsList.length) {
+    state.joints = JSON.parse(JSON.stringify(t.jointsList));
+  } else if (t.jointsDesc) {
+    state.joints = parseJointsFallback(t.jointsDesc);
+  } else {
+    state.joints = [];
+  }
+
+  renderJoints();
+  recalc();
+  document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
+}
+
+function parseJointsFallback(desc) {
+  const res = [];
+  String(desc).split(";").forEach(part => {
+    const m = part.trim().match(/(\d+)\s*мм\s*[×xX*]\s*(\d+)/);
+    if (m) {
+      res.push({
+        width: Number(m[1]),
+        qty: Number(m[2]),
+        per: part.includes("Перекл"),
+        night: part.includes("Ночн"),
+        wknd: part.includes("Вых")
+      });
+    }
+  });
+  return res;
+}
+
+function cancelEdit() {
+  state.editingRecordId = "";
+  state.existingPhotoUrl = "";
+  state.photoBase64 = "";
+  state.joints = [];
+  state.days = 1;
+  state.dem = false;
+
+  document.getElementById("editBanner").classList.add("hid");
+  document.getElementById("formTitle").textContent = "Новая запись о работе";
+  document.getElementById("btnSave").textContent = "Сохранить и отправить";
+  document.getElementById("btnCancelEdit").classList.add("hid");
+
+  document.getElementById("daysVal").textContent = "1";
+  document.getElementById("dateInput").value = new Date().toISOString().slice(0,10);
+  document.getElementById("kmInput").value = "";
+  document.getElementById("objInput").value = "";
+  document.getElementById("skladInput").value = "";
+  document.getElementById("extraInput").value = "";
+  document.getElementById("photoInput").value = "";
+  document.getElementById("photoStatus").textContent = "";
+  document.getElementById("chkDem").classList.remove("on");
+  document.getElementById("subDem").classList.add("hid");
+  document.getElementById("saveMsg").innerHTML = "";
+
+  renderJoints();
+  recalc();
 }
 
 async function saveTrip() {
@@ -554,13 +649,15 @@ async function saveTrip() {
   const dateRu = `${parts[2]}.${parts[1]}.${parts[0]}`;
   const emp = state.role === "admin" ? document.getElementById("empSelect").value : state.employee;
   const obj = document.getElementById("objInput").value.trim();
+  const isEdit = Boolean(state.editingRecordId);
 
   btn.disabled = true;
-  msg.innerHTML = '<div class="msg ok">Сохранение в таблицу...</div>';
+  msg.innerHTML = `<div class="msg ok">${isEdit ? "Обновление записи..." : "Сохранение в таблицу..."}</div>`;
 
   try {
     const r = await api({
-      action: "save_trip",
+      action: isEdit ? "update_trip" : "save_trip",
+      recordId: state.editingRecordId,
       pin: state.pin,
       maxUserId: state.maxUserId,
       employee: emp,
@@ -571,6 +668,7 @@ async function saveTrip() {
       kmRate: calc.kmRate,
       roadPay: calc.roadPay,
       jointsDesc: calc.jointsDesc,
+      jointsJson: JSON.stringify(state.joints),
       jointsCount: calc.jointsQty,
       jointsTotalPay: calc.jointsBase,
       perCount: calc.perCount,
@@ -581,26 +679,13 @@ async function saveTrip() {
       extraPay: calc.extraPay,
       totalZp: calc.totalZp,
       sut: calc.sut,
-      photoBase64: state.photoBase64
+      photoBase64: state.photoBase64,
+      existingPhotoUrl: state.existingPhotoUrl
     });
 
     if (r.status === "ok") {
-      msg.innerHTML = '<div class="msg ok">✅ Запись сохранена!</div>';
-      state.joints = [];
-      state.days = 1;
-      state.dem = false;
-      state.photoBase64 = "";
-      document.getElementById("daysVal").textContent = "1";
-      document.getElementById("kmInput").value = "";
-      document.getElementById("objInput").value = "";
-      document.getElementById("skladInput").value = "";
-      document.getElementById("extraInput").value = "";
-      document.getElementById("photoInput").value = "";
-      document.getElementById("photoStatus").textContent = "";
-      document.getElementById("chkDem").classList.remove("on");
-      document.getElementById("subDem").classList.add("hid");
-      renderJoints();
-      recalc();
+      cancelEdit();
+      msg.innerHTML = `<div class="msg ok">${isEdit ? "✅ Изменения сохранены!" : "✅ Запись сохранена!"}</div>`;
       await loadData();
     } else {
       msg.innerHTML = `<div class="msg err">${r.message || "Ошибка сохранения"}</div>`;
@@ -615,15 +700,14 @@ async function sendOrder() {
   const btn = document.getElementById("btnSendOrder");
   const msg = document.getElementById("orderMsg");
 
-  let crewList = [...state.selectedCrew];
-  if (!crewList.length) {
+  let crew = state.selectedCrew.slice();
+  if (!crew.length) {
     document.querySelectorAll("#crewGrid .crew-item.selected").forEach(el => {
-      const nm = el.getAttribute("data-emp") || el.innerText.replace("✓", "").trim();
-      if (nm) crewList.push(nm);
+      if (el.dataset.name) crew.push(el.dataset.name);
     });
   }
 
-  if (!crewList.length) {
+  if (!crew.length) {
     msg.innerHTML = '<div class="msg err">Выберите хотя бы одного сотрудника</div>';
     return;
   }
@@ -641,9 +725,9 @@ async function sendOrder() {
     const r = await api({
       action: "send_order",
       pin: state.pin,
-      crew: crewList,
-      employees: crewList,
-      employee: crewList.join(", "),
+      crew: crew,
+      employees: crew,
+      employee: crew.join(", "),
       orderDate: orderDate,
       location: location,
       mapUrl: document.getElementById("ordMap").value.trim(),
@@ -712,6 +796,7 @@ function renderOrders() {
 function fillFromOrder(idx) {
   const o = state.orders[idx];
   if (!o) return;
+  cancelEdit();
   switchTab("work");
   document.getElementById("objInput").value = o.location || "";
   if (o.planKm) document.getElementById("kmInput").value = parseFloat(o.planKm) || "";
@@ -730,48 +815,48 @@ function renderTrips() {
   const curMonth = "." + String(new Date().getMonth() + 1).padStart(2, "0") + "." + new Date().getFullYear();
 
   let sumZp = 0, sumSut = 0;
-  const filtered = state.trips.filter(t => {
-    if ((state.role === "admin" || state.role === "director") && flt !== "ALL" && t.employee !== flt) return false;
+  const rowsHtml = [];
+
+  state.trips.forEach((t, idx) => {
+    if ((state.role === "admin" || state.role === "director") && flt !== "ALL" && t.employee !== flt) return;
     if (String(t.date).includes(curMonth)) {
       sumZp += Number(t.totalZp) || 0;
       sumSut += Number(t.sut) || 0;
     }
-    return true;
+    rowsHtml.push(`
+      <div class="trip-it">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><b>${t.date}</b> · <span style="color:var(--org2);font-weight:700">${t.employee}</span></div>
+          <div style="font-weight:800;color:#FFF">${Number(t.totalZp).toLocaleString()} ₽</div>
+        </div>
+        ${t.objectName ? `<div style="font-size:13px;color:#E5E7EB;margin-top:3px">📍 ${t.objectName}</div>` : ""}
+        <div style="font-size:12px;color:var(--mut);margin-top:3px">
+          ${t.km} км · ${t.days || 1} дн. · Стыков: ${t.jointsCount || 0} шт.
+          ${Number(t.sut) > 0 ? ` · <span style="color:#6EE7B7">Суточные: ${t.sut} ₽</span>` : ""}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:7px;flex-wrap:wrap">
+          ${t.photoUrl ? `<a href="${t.photoUrl}" target="_blank" style="font-size:12px;color:#60A5FA;font-weight:700;text-decoration:none;margin-right:4px">📷 Фото</a>` : ""}
+          ${state.role !== "director" && t.recordId ? `<button type="button" class="j-edit" onclick="startEdit(${idx})">✏️ Изменить</button>` : ""}
+          ${state.role !== "director" && t.recordId ? `<button type="button" class="j-del" onclick="delTrip('${t.recordId}')">🗑 Удалить</button>` : ""}
+        </div>
+      </div>
+    `);
   });
 
   document.getElementById("statZp").textContent = `${sumZp.toLocaleString()} ₽`;
   document.getElementById("statSut").textContent = `${sumSut.toLocaleString()} ₽`;
 
-  if (!filtered.length) {
-    box.innerHTML = '<div style="color:var(--mut);font-size:13px">Записей пока нет</div>';
-    return;
-  }
-
-  box.innerHTML = filtered.map(t => `
-    <div class="trip-it">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div><b>${t.date}</b> · <span style="color:var(--org2);font-weight:700">${t.employee}</span></div>
-        <div style="font-weight:800;color:#FFF">${Number(t.totalZp).toLocaleString()} ₽</div>
-      </div>
-      ${t.objectName ? `<div style="font-size:13px;color:#E5E7EB;margin-top:3px">📍 ${t.objectName}</div>` : ""}
-      <div style="font-size:12px;color:var(--mut);margin-top:3px">
-        ${t.km} км · ${t.days || 1} дн. · Стыков: ${t.jointsCount || 0} шт.
-        ${Number(t.sut) > 0 ? ` · <span style="color:#6EE7B7">Суточные: ${t.sut} ₽</span>` : ""}
-      </div>
-      <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
-        ${t.photoUrl ? `<a href="${t.photoUrl}" target="_blank" style="font-size:12px;color:#60A5FA;font-weight:700;text-decoration:none">📷 Фото</a>` : ""}
-        ${state.role !== "director" && t.recordId ? `<button type="button" class="j-del" onclick="delTrip('${t.recordId}')">🗑 Удалить</button>` : ""}
-      </div>
-    </div>
-  `).join("");
+  box.innerHTML = rowsHtml.length ? rowsHtml.join("") : '<div style="color:var(--mut);font-size:13px">Записей пока нет</div>';
 }
 
 async function delTrip(id) {
   if (!confirm("Удалить эту запись из журнала?")) return;
   try {
     const r = await api({ action: "delete_trip", pin: state.pin, recordId: id });
-    if (r.status === "ok") await loadData();
-    else alert(r.message || "Ошибка удаления");
+    if (r.status === "ok") {
+      if (state.editingRecordId === id) cancelEdit();
+      await loadData();
+    } else alert(r.message || "Ошибка удаления");
   } catch (e) {
     alert("Ошибка сети");
   }
