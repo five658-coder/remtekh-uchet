@@ -6,7 +6,7 @@
 <title>РЕМАТЕХ-ГРУПП — Учет выездов</title>
 <script src="https://st.max.ru/js/max-web-app.js"></script>
 <style>
-:root{--bg:#101216;--card:#1A1D24;--inp:#0D0F12;--brd:#374151;--txt:#FFFFFF;--mut:#9CA3AF;--org:#D94100;--org2:#F97316;--ok:#10B981;--err:#EF4444}
+:root{--bg:#292D32;--card:#353A40;--inp:#22262B;--brd:#50565E;--txt:#FFFFFF;--mut:#9CA3AF;--org:#FF7900;--org2:#FF9B45;--ok:#10B981;--err:#EF4444}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;max-width:100vw;overflow-x:hidden;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.4;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:12px}
@@ -68,6 +68,8 @@ textarea{min-height:68px;resize:vertical}
 .msg.ok{background:rgba(16,185,129,.18);color:#6EE7B7;border:1px solid #059669}
 .msg.err{background:rgba(239,68,68,.18);color:#FCA5A5;border:1px solid #DC2626}
 .ver{text-align:center;font-size:11px;color:#6B7280;margin-top:14px}
+html,body{background-color:#292D32;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px),linear-gradient(145deg,#30353B,#22262B);background-attachment:fixed}
+.card,.hdr,.stat{box-shadow:0 4px 14px #0003}.ord-card,.j-item{background:#30353B}.btn-main,.tab.act,.btn-plus{color:#17191C}.btn-remove-order{width:100%;margin-top:8px;padding:10px;border:1px solid #A84B4B;border-radius:10px;background:#492C30;color:#FFB4B4;font-weight:700;cursor:pointer}.btn-remove-order:disabled{opacity:.5}.badge{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -105,7 +107,7 @@ textarea{min-height:68px;resize:vertical}
         <div class="stat-v" id="statZp">0 ₽</div>
       </div>
       <div class="stat">
-        <div class="stat-l" id="lblStatSut">Суточные (туда и обратно от 300 км)</div>
+        <div class="stat-l" id="lblStatSut">Суточные (>299.99 км)</div>
         <div class="stat-v" id="statSut">0 ₽</div>
       </div>
     </div>
@@ -152,9 +154,12 @@ textarea{min-height:68px;resize:vertical}
           </div>
         </div>
 
-        <label class="lbl">За рулём в одну сторону, км (каждый водитель заполняет за себя)</label>
+        <label class="lbl">Расстояние до объекта в одну сторону, км</label>
         <input type="number" inputmode="decimal" id="kmInput" placeholder="0" oninput="recalc()">
 
+        <label class="lbl">Километры, которые проехал лично водитель</label>
+        <input type="number" min="0" step="any" inputmode="decimal" id="driverKm" placeholder="0 (пассажир)" oninput="recalc()">
+        <div class="caption" style="font-size:12px;color:var(--mut);margin-top:5px">Тариф по расстоянию до объекта: до 300 км — 4 ₽/км; свыше 300 до 700 — 6 ₽/км; свыше 700 — 8 ₽/км.</div>
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--brd)">
           <div class="card-h" style="margin-bottom:4px">
             <span>Стыки <span class="badge" id="jTotalBadge">0 шт.</span></span>
@@ -259,7 +264,7 @@ textarea{min-height:68px;resize:vertical}
       </div>
     </div>
   </div>
-  <div class="ver">Версия интерфейса: v30 (Edit Trip + Full Sync)</div>
+  <div class="ver">Версия интерфейса: v31 (Graphite)</div>
 </div>
 
 <script>
@@ -480,8 +485,9 @@ function toggleMainChk(k) {
 
 function recalc() {
   const km = Math.max(0, Number(document.getElementById("kmInput").value) || 0);
+  const driverKm = Math.max(0, Number(document.getElementById("driverKm").value) || 0);
   const kmRate = km === 0 ? 0 : (km <= 300 ? 4 : (km <= 700 ? 6 : 8));
-  const roadPay = Math.round(km * kmRate);
+  const roadPay = Math.round(driverKm * kmRate);
 
   let jointsBase = 0, perCount = 0, nightCount = 0, wkndCount = 0, jointsQty = 0;
   const descArr = [];
@@ -506,15 +512,15 @@ function recalc() {
 
   const totalJointsAll = jointsBase + perPay + nightPay + wkndPay;
   const totalZp = roadPay + totalJointsAll + demPay + skladPay + extraPay;
-  const sut = 2 * km > 299.99 ? state.days * 1400 : 0;
+  const sut = km > 299.99 ? state.days * 1400 : 0;
 
-  document.getElementById("calcRoad").textContent = `${km} км × ${kmRate} ₽ = ${roadPay.toLocaleString()} ₽`;
+  document.getElementById("calcRoad").textContent = `${roadPay.toLocaleString()} ₽`;
   document.getElementById("calcJoints").textContent = `${totalJointsAll.toLocaleString()} ₽`;
   document.getElementById("calcTotal").textContent = `${totalZp.toLocaleString()} ₽`;
-  document.getElementById("calcSutText").textContent = `Справочно — суточные (${state.days} дн.): ${sut.toLocaleString()} ₽`;
+  document.getElementById("calcSutText").textContent = `Суточные (${state.days} дн.): ${sut.toLocaleString()} ₽`;
 
   return {
-    km, kmRate, roadPay, jointsQty, jointsBase,
+    km, driverKm, kmRate, roadPay, jointsQty, jointsBase,
     perCount, nightCount, wkndCount, demPay, skladPay, extraPay,
     totalZp, sut, jointsDesc: descArr.join("; ")
   };
@@ -568,9 +574,10 @@ function startEdit(idx) {
 
   state.days = Math.max(1, Number(t.days) || 1);
   document.getElementById("daysVal").textContent = state.days;
-  document.getElementById("kmInput").value = t.km || "";
+  document.getElementById("kmInput").value = t.routeKm ?? "";
+  document.getElementById("driverKm").value = t.driverKm ?? "";
 
-  state.dem = (t.demontazh === "+" || Number(t.demPay) > 0);
+  state.dem = (t.demontazh === true || t.demontazh === "+" || Number(t.demPay) > 0);
   document.getElementById("chkDem").classList.toggle("on", state.dem);
   document.getElementById("subDem").classList.toggle("hid", !state.dem);
 
@@ -579,8 +586,8 @@ function startEdit(idx) {
   document.getElementById("photoInput").value = "";
   document.getElementById("photoStatus").textContent = state.existingPhotoUrl ? "📷 Сохранено прошлое фото (выберите файл, чтобы заменить)" : "";
 
-  if (Array.isArray(t.jointsList) && t.jointsList.length) {
-    state.joints = JSON.parse(JSON.stringify(t.jointsList));
+  if (Array.isArray(t.joints || t.jointsList) && (t.joints || t.jointsList).length) {
+    state.joints = JSON.parse(JSON.stringify(t.joints || t.jointsList));
   } else if (t.jointsDesc) {
     state.joints = parseJointsFallback(t.jointsDesc);
   } else {
@@ -625,6 +632,7 @@ function cancelEdit() {
   document.getElementById("daysVal").textContent = "1";
   document.getElementById("dateInput").value = new Date().toISOString().slice(0,10);
   document.getElementById("kmInput").value = "";
+  document.getElementById("driverKm").value = "";
   document.getElementById("objInput").value = "";
   document.getElementById("skladInput").value = "";
   document.getElementById("extraInput").value = "";
@@ -650,6 +658,8 @@ async function saveTrip() {
   const emp = state.role === "admin" ? document.getElementById("empSelect").value : state.employee;
   const obj = document.getElementById("objInput").value.trim();
   const isEdit = Boolean(state.editingRecordId);
+  if (!state.serverV31) { msg.textContent = "Сначала обновите сервер Code.gs до v31. Сохранение временно заблокировано."; return; }
+  if (document.getElementById("kmInput").value === "" || document.getElementById("driverKm").value === "" || calc.driverKm > calc.km * 2) { msg.textContent = "Укажите расстояние до объекта и личный пробег водителя (0 для пассажира, не более двойного расстояния)."; return; }
 
   btn.disabled = true;
   msg.innerHTML = `<div class="msg ok">${isEdit ? "Обновление записи..." : "Сохранение в таблицу..."}</div>`;
@@ -664,7 +674,9 @@ async function saveTrip() {
       date: dateRu,
       days: state.days,
       objectName: obj,
-      km: calc.km,
+      km: calc.driverKm,
+      routeKm: calc.km,
+      driverKm: calc.driverKm,
       kmRate: calc.kmRate,
       roadPay: calc.roadPay,
       jointsDesc: calc.jointsDesc,
@@ -757,6 +769,7 @@ async function loadData() {
   try {
     const r = await api({ action: "get_data", pin: state.pin });
     if (r.status === "ok") {
+      state.serverV31 = r.apiVersion === 31;
       state.trips = r.trips || [];
       state.orders = r.orders || [];
       renderOrders();
@@ -765,6 +778,23 @@ async function loadData() {
   } catch (e) {}
 }
 
+function formatOrderDate(value) {
+  const s = String(value || "");
+  if (/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s/.test(s) || /^\d{4}-\d{2}-\d{2}/.test(s)) {
+    const d = new Date(s); if (!isNaN(d)) return d.toLocaleDateString("ru-RU", {timeZone:"Europe/Moscow"});
+  }
+  return s;
+}
+async function removeOrder(idx, btn) {
+  const o = state.orders[idx];
+  if (state.role !== "admin" || !o || !o.orderId || !state.serverV31) return;
+  if (!confirm("Снять наряд у всей бригады? Запись останется в истории.")) return;
+  btn.disabled = true;
+  try { const r = await api({action:"cancel_order",pin:state.pin,orderId:o.orderId});
+    if (r.status !== "ok") throw new Error(r.message || "Не удалось снять наряд");
+    await loadData();
+  } catch(e) { alert(e.message); } finally { btn.disabled = false; }
+}
 function renderOrders() {
   const sec = document.getElementById("ordersSection");
   const list = document.getElementById("ordersList");
@@ -779,16 +809,17 @@ function renderOrders() {
     <div class="ord-card">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <b style="color:var(--org2);font-size:15px">${o.location || "Выезд"}</b>
-        <span class="badge">${o.orderDate}</span>
+        <span class="badge">${formatOrderDate(o.orderDate)}</span>
       </div>
       <div class="ord-row">👷 Бригада: <b>${o.crew}</b></div>
       ${o.equipment ? `<div class="ord-row">🚛 Техника: <b>${o.equipment}</b></div>` : ""}
       ${o.task ? `<div class="ord-row">🔧 Задача: ${o.task}</div>` : ""}
       ${o.contact ? `<div class="ord-row">📞 Контакт: <b>${o.contact}</b></div>` : ""}
       ${o.manager ? `<div class="ord-row">👤 Менеджер: ${o.manager}</div>` : ""}
-      ${o.planKm ? `<div class="ord-row">🚗 В одну сторону: <b>${o.planKm} км</b></div>` : ""}
+      ${o.planKm ? `<div class="ord-row">🚗 Пробег: <b>${o.planKm} км</b></div>` : ""}
       ${o.mapUrl ? `<a href="${o.mapUrl}" target="_blank" style="display:inline-block;margin-top:8px;color:#60A5FA;font-weight:700;font-size:13px;text-decoration:none">🗺 Открыть Яндекс.Карты ↗</a>` : ""}
       ${state.role !== "director" ? `<button type="button" class="btn-sec" onclick="fillFromOrder(${idx})">Заполнить отчет по наряду</button>` : ""}
+      ${state.role === "admin" ? `<button type="button" class="btn-remove-order" ${state.serverV31 && o.orderId ? "" : "disabled"} onclick="removeOrder(${idx},this)">Снять наряд</button>` : ""}
     </div>
   `).join("");
 }
@@ -800,7 +831,7 @@ function fillFromOrder(idx) {
   switchTab("work");
   document.getElementById("objInput").value = o.location || "";
   if (o.planKm) document.getElementById("kmInput").value = parseFloat(o.planKm) || "";
-  const m = String(o.orderDate || "").match(/(\d{2})\.(\d{2})\.(\d{2,4})/);
+  const m = formatOrderDate(o.orderDate).match(/(\d{2})\.(\d{2})\.(\d{2,4})/);
   if (m) {
     const yr = m[3].length === 2 ? "20" + m[3] : m[3];
     document.getElementById("dateInput").value = `${yr}-${m[2]}-${m[1]}`;
