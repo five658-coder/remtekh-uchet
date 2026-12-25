@@ -105,7 +105,7 @@ textarea{min-height:68px;resize:vertical}
         <div class="stat-v" id="statZp">0 ₽</div>
       </div>
       <div class="stat">
-        <div class="stat-l" id="lblStatSut">Суточные (>299.99 км)</div>
+        <div class="stat-l" id="lblStatSut">Суточные (туда и обратно от 300 км)</div>
         <div class="stat-v" id="statSut">0 ₽</div>
       </div>
     </div>
@@ -152,7 +152,7 @@ textarea{min-height:68px;resize:vertical}
           </div>
         </div>
 
-        <label class="lbl">Пробег за выезд, КМ (туда-обратно)</label>
+        <label class="lbl">За рулём в одну сторону, км (каждый водитель заполняет за себя)</label>
         <input type="number" inputmode="decimal" id="kmInput" placeholder="0" oninput="recalc()">
 
         <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--brd)">
@@ -249,7 +249,7 @@ textarea{min-height:68px;resize:vertical}
             <input type="text" id="ordMgr" placeholder="Маркова Н.В.">
           </div>
           <div class="col">
-            <label class="lbl">Пробег, КМ</label>
+            <label class="lbl">Расстояние в одну сторону, км</label>
             <input type="number" id="ordKm" placeholder="360">
           </div>
         </div>
@@ -480,7 +480,7 @@ function toggleMainChk(k) {
 
 function recalc() {
   const km = Math.max(0, Number(document.getElementById("kmInput").value) || 0);
-  const kmRate = km === 0 ? 0 : (km < 300 ? 4 : (km < 600 ? 6 : 8));
+  const kmRate = km === 0 ? 0 : (km <= 300 ? 4 : (km <= 700 ? 6 : 8));
   const roadPay = Math.round(km * kmRate);
 
   let jointsBase = 0, perCount = 0, nightCount = 0, wkndCount = 0, jointsQty = 0;
@@ -506,12 +506,12 @@ function recalc() {
 
   const totalJointsAll = jointsBase + perPay + nightPay + wkndPay;
   const totalZp = roadPay + totalJointsAll + demPay + skladPay + extraPay;
-  const sut = km > 299.99 ? state.days * 1400 : 0;
+  const sut = 2 * km > 299.99 ? state.days * 1400 : 0;
 
-  document.getElementById("calcRoad").textContent = `${roadPay.toLocaleString()} ₽`;
+  document.getElementById("calcRoad").textContent = `${km} км × ${kmRate} ₽ = ${roadPay.toLocaleString()} ₽`;
   document.getElementById("calcJoints").textContent = `${totalJointsAll.toLocaleString()} ₽`;
   document.getElementById("calcTotal").textContent = `${totalZp.toLocaleString()} ₽`;
-  document.getElementById("calcSutText").textContent = `Суточные (${state.days} дн.): ${sut.toLocaleString()} ₽`;
+  document.getElementById("calcSutText").textContent = `Справочно — суточные (${state.days} дн.): ${sut.toLocaleString()} ₽`;
 
   return {
     km, kmRate, roadPay, jointsQty, jointsBase,
@@ -786,7 +786,7 @@ function renderOrders() {
       ${o.task ? `<div class="ord-row">🔧 Задача: ${o.task}</div>` : ""}
       ${o.contact ? `<div class="ord-row">📞 Контакт: <b>${o.contact}</b></div>` : ""}
       ${o.manager ? `<div class="ord-row">👤 Менеджер: ${o.manager}</div>` : ""}
-      ${o.planKm ? `<div class="ord-row">🚗 Пробег: <b>${o.planKm} км</b></div>` : ""}
+      ${o.planKm ? `<div class="ord-row">🚗 В одну сторону: <b>${o.planKm} км</b></div>` : ""}
       ${o.mapUrl ? `<a href="${o.mapUrl}" target="_blank" style="display:inline-block;margin-top:8px;color:#60A5FA;font-weight:700;font-size:13px;text-decoration:none">🗺 Открыть Яндекс.Карты ↗</a>` : ""}
       ${state.role !== "director" ? `<button type="button" class="btn-sec" onclick="fillFromOrder(${idx})">Заполнить отчет по наряду</button>` : ""}
     </div>
