@@ -70,6 +70,19 @@ textarea{min-height:68px;resize:vertical}
 .ver{text-align:center;font-size:11px;color:#6B7280;margin-top:14px}
 html,body{background-color:#292D32;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 1px,transparent 1px 7px),linear-gradient(145deg,#30353B,#22262B);background-attachment:fixed}
 .card,.hdr,.stat{box-shadow:0 4px 14px #0003}.ord-card,.j-item{background:#30353B}.btn-main,.tab.act,.btn-plus{color:#17191C}.btn-remove-order{width:100%;margin-top:8px;padding:10px;border:1px solid #A84B4B;border-radius:10px;background:#492C30;color:#FFB4B4;font-weight:700;cursor:pointer}.btn-remove-order:disabled{opacity:.5}.badge{overflow-wrap:anywhere}
+input[type=date],input[type=time]{color-scheme:dark} input::-webkit-calendar-picker-indicator{filter:brightness(0) invert(1);opacity:1}
+body{background-image:linear-gradient(#292d32bb,#292d32ee),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 800'%3E%3Ccircle cx='365' cy='140' r='65' fill='%23ff7900'/%3E%3Cpath d='M0 380L150 100 245 280 340 180 500 420V800H0Z' fill='%23565b61'/%3E%3Cpath d='M0 470L190 260 340 440 500 310V800H0Z' fill='%233c4147'/%3E%3Cpath d='M90 510h180l45 45h55v65H70v-65z' fill='%2322262b'/%3E%3Ccircle cx='135' cy='620' r='30' fill='%23191c20'/%3E%3Ccircle cx='310' cy='620' r='30' fill='%23191c20'/%3E%3C/svg%3E");background-size:cover;background-attachment:fixed}
+.card,.hdr,.stat{background-color:#353a40ed} #orderPreview{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:var(--inp);border-radius:10px;margin:10px 0}
+
+/* v32 mobile: landscape is inside the form, not outside the viewport. */
+body{background-image:none;background-color:#292D32}
+#formCard,#orderSection>.card{background-color:#303840;background-image:linear-gradient(rgba(22,28,34,.32),rgba(22,28,34,.42)),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgOTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMzYzZTQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAyNjJkIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InN1biI+PHN0b3Agc3RvcC1jb2xvcj0iI2U0YTE2YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I2NmI0MiIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyb2NrIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM2OTc0N2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMDM5NDIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNza3kpIi8+PGNpcmNsZSBjeD0iNDYwIiBjeT0iMTcwIiByPSI3MiIgZmlsbD0idXJsKCNzdW4pIiBvcGFjaXR5PSIuNzUiLz48cGF0aCBkPSJNMCAzNjUgNzAgMjg1IDExMCAzMTAgMjA1IDE0NiAyNDcgMTk4IDI3MyAxODUgMzUxIDI5OCA0MDIgMjM4IDQ2NSAzMTAgNTEwIDI2MCA2MDAgMzU1VjkwMEgwWiIgZmlsbD0idXJsKCNyb2NrKSIvPjxwYXRoIGQ9Ik0xMTAgMzEwIDIwNSAxNDYgMjQ3IDE5OCAyNzMgMTg1IDM1MSAyOTggMjc2IDIzNSAyNTQgMjQ3IDIwNSAxOTEgMTgzIDI0NiAxNjIgMjQwWiIgZmlsbD0iI2EyYTlhZCIgb3BhY2l0eT0iLjQ4Ii8+PHBhdGggZD0iTTIwNSAxNDYgMTgzIDI0NiAxNjAgMzAwIDEzMCAzNTAgMjM3IDMwOCAyNTQgMjQ3IDIwNSAxOTFaIiBmaWxsPSIjNDI0ZDU3Ii8+PHBhdGggZD0iTTAgNDUwIDExMCAzNTUgMTU1IDM4NSAyMzUgMzAwIDMwMCAzNzAgMzkwIDMzMCA0NzAgMzkwIDYwMCAzMDVWOTAwSDBaIiBmaWxsPSIjM2I0NjUwIi8+PHBhdGggZD0iTTAgNTMwIDEyNSA0NjAgMjIwIDUwMCAzNDAgNDEwIDQ2MCA0NjUgNjAwIDQyMFY5MDBIMFoiIGZpbGw9IiMyOTMzM2MiLz48cGF0aCBkPSJNNjAwIDU2MFEzOTAgNTEwIDMxMCA2MTBUMCA4MDBWOTAwSDYwMFoiIGZpbGw9IiM0MjQ3NGIiLz48cGF0aCBkPSJNNjAwIDU2NVEzOTAgNTE1IDMxNSA2MTVUMCA4MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3N2I3YiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MCA1NzApIj48ZWxsaXBzZSBjeD0iMTUwIiBjeT0iMTQ1IiByeD0iMTQ1IiByeT0iMTciIGZpbGw9IiMxNjFiMjAiIG9wYWNpdHk9Ii43Ii8+PHBhdGggZD0iTTEyIDE4SDE3MFYxMTRIMTJaIiBmaWxsPSIjNjI2YjcyIiBzdHJva2U9IiMyMjJhMzAiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMCAyN0gxNjJWMTAxSDIwWiIgZmlsbD0iIzUwNWE2MiIvPjxwYXRoIGQ9Ik0xNzUgNDBIMjI1TDI1NSA3OFYxMTVIMTc1WiIgZmlsbD0iIzg1OGM5MCIgc3Ryb2tlPSIjMjQyYjMxIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTg0IDQ4SDIxOUwyNDIgNzdIMTg0WiIgZmlsbD0iIzI4Mzk0MyIvPjxwYXRoIGQ9Ik0xODUgODJIMjQ2VjExMEgxODVaIiBmaWxsPSIjNmM3NDdhIi8+PHBhdGggZD0iTTUgMTE0SDI2MFYxMjZINVoiIGZpbGw9IiMyMDI2MmMiLz48cGF0aCBkPSJNMjQ3IDk5SDI1N1YxMDdIMjQ3WiIgZmlsbD0iI2Q5Yjg4YiIvPjxnIGZpbGw9IiMxODFlMjMiIHN0cm9rZT0iIzQxNGE1MSIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0OSIgY3k9IjEyNyIgcj0iMjEiLz48Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMjciIHI9IjIxIi8+PGNpcmNsZSBjeD0iMjIyIiBjeT0iMTI3IiByPSIyMSIvPjwvZz48ZyBmaWxsPSIjNzc3Zjg1Ij48Y2lyY2xlIGN4PSI0OSIgY3k9IjEyNyIgcj0iOSIvPjxjaXJjbGUgY3g9IjE0OSIgY3k9IjEyNyIgcj0iOSIvPjxjaXJjbGUgY3g9IjIyMiIgY3k9IjEyNyIgcj0iOSIvPjwvZz48L2c+PC9zdmc+");background-size:100% auto,100% auto;background-repeat:repeat-y;background-position:center top;}
+#formCard input,#formCard select,#formCard textarea,#orderSection input,#orderSection select,#orderSection textarea,#formCard .cnt-box,#formCard .chk,#orderSection .crew-item,#orderPreview{background-color:rgba(20,25,31,.69);border-color:#8b949e80;}
+#formCard .j-item{background-color:rgba(20,25,31,.72)}
+#formCard .lbl,#orderSection .lbl{color:#f1f3f5;text-shadow:0 1px 3px #10151a}
+#formCard input::placeholder,#orderSection input::placeholder,#orderSection textarea::placeholder{color:#c4cbd1}
+#formCard .chk.on,#orderSection .crew-item.selected{background-color:rgba(139,70,24,.65)}
+input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark}
 </style>
 </head>
 <body>
@@ -230,8 +243,10 @@ html,body{background-color:#292D32;background-image:repeating-linear-gradient(13
         <label class="lbl">Выберите бригаду <span class="badge" id="crewBadge">Выбрано: 0</span></label>
         <div class="crew-grid" id="crewGrid"></div>
 
-        <label class="lbl">Дата и время сбора / выезда</label>
-        <input type="text" id="ordDate" placeholder="16.12.26 к 10:00, от Аверсники">
+        <label class="lbl">Вставить готовый наряд из MAX</label><textarea id="ordPaste" placeholder="Вставьте текст сообщения"></textarea><button type="button" class="btn-main" onclick="parseOrder32()">Распознать наряд</button>
+        <label class="lbl">Дата выезда</label><input type="date" id="ordDate">
+        <label class="lbl">Время прибытия на объект (МСК)</label><input type="time" id="ordArrival">
+        <label class="lbl">Время и место сбора (необязательно)</label><input type="text" id="ordGather">
 
         <label class="lbl">Заказчик / Объект</label>
         <input type="text" id="ordLoc" placeholder="Неруд прогресс">
@@ -259,12 +274,12 @@ html,body{background-color:#292D32;background-image:repeating-linear-gradient(13
           </div>
         </div>
 
-        <button class="btn-main" id="btnSendOrder" onclick="sendOrder()">Отправить наряд в MAX</button>
+        <label class="lbl">Куда отправить</label><select id="ordTarget"><option value="both">Общий чат и личные сообщения</option><option value="group">Общий чат</option><option value="personal">Личные сообщения бригаде</option></select><button type="button" class="btn-main" onclick="previewOrder32()">Предпросмотр</button><pre id="orderPreview" hidden></pre><button class="btn-main" id="btnSendOrder" onclick="sendOrder()">Отправить наряд в MAX</button>
         <div id="orderMsg"></div>
       </div>
     </div>
   </div>
-  <div class="ver">Версия интерфейса: v31 (Graphite)</div>
+  <div class="ver">Версия интерфейса: v32 (Graphite)</div>
 </div>
 
 <script>
@@ -658,7 +673,7 @@ async function saveTrip() {
   const emp = state.role === "admin" ? document.getElementById("empSelect").value : state.employee;
   const obj = document.getElementById("objInput").value.trim();
   const isEdit = Boolean(state.editingRecordId);
-  if (!state.serverV31) { msg.textContent = "Сначала обновите сервер Code.gs до v31. Сохранение временно заблокировано."; return; }
+  if (!state.serverV31) { msg.textContent = "Сначала обновите сервер Code.gs до v32. Сохранение временно заблокировано."; return; }
   if (document.getElementById("kmInput").value === "" || document.getElementById("driverKm").value === "" || calc.driverKm > calc.km * 2) { msg.textContent = "Укажите расстояние до объекта и личный пробег водителя (0 для пассажира, не более двойного расстояния)."; return; }
 
   btn.disabled = true;
@@ -708,10 +723,14 @@ async function saveTrip() {
   btn.disabled = false;
 }
 
+function val32(id){return document.getElementById(id).value.trim()}
+function previewOrder32(){const d=val32('ordDate').split('-').reverse().join('.');const lines=['НАРЯД НА ВЫЕЗД (ООО «РЕМАТЕХ-ГРУПП»)','Дата выезда: '+d,'Прибытие: '+val32('ordArrival')+' МСК','Бригада: '+state.selectedCrew.join(', ')];for(const [label,id] of [['Сбор','ordGather'],['Объект','ordLoc'],['Карты','ordMap'],['Контакт','ordContact'],['Техника','ordEquip'],['Задача','ordTask'],['Менеджер','ordMgr'],['Пробег, км','ordKm']])if(val32(id))lines.push(label+': '+val32(id));const el=document.getElementById('orderPreview');el.textContent=lines.join('\n');el.hidden=false;return el.textContent}
+function parseOrder32(){const t=val32('ordPaste');const date=t.match(/(\d{2})[.](\d{2})[.](\d{4}|\d{2})/);if(date)document.getElementById('ordDate').value=(date[3].length===2?'20':'')+date[3]+'-'+date[2]+'-'+date[1];const time=t.match(/(?:прибытие|на объекте|к)\s*[:к]?\s*(\d{1,2}:\d{2})/i);if(time)document.getElementById('ordArrival').value=time[1].padStart(5,'0');const map=t.match(/https?:\/\/[^\s]+/);if(map)document.getElementById('ordMap').value=map[0];for(const [id,re] of [['ordLoc',/(?:объект|заказчик)\s*[:—-]\s*(.+)/i],['ordContact',/контакт[^:\n]*:\s*(.+)/i],['ordEquip',/(?:техника|машина)\s*:\s*(.+)/i],['ordTask',/(?:задача|лента)\s*:\s*(.+)/i],['ordMgr',/менеджер\s*:\s*(.+)/i],['ordKm',/(?:пробег|расстояние)[^\n]*?(\d+)\s*км/i]]){const m=t.match(re);if(m)document.getElementById(id).value=m[1]}document.getElementById('orderMsg').textContent='Проверьте распознанные поля и выберите бригаду.';previewOrder32()}
 async function sendOrder() {
   const btn = document.getElementById("btnSendOrder");
   const msg = document.getElementById("orderMsg");
 
+  if (!state.serverV31) {msg.textContent="Требуется сервер v32. Отправка заблокирована.";return;}
   let crew = state.selectedCrew.slice();
   if (!crew.length) {
     document.querySelectorAll("#crewGrid .crew-item.selected").forEach(el => {
@@ -725,11 +744,12 @@ async function sendOrder() {
   }
   const orderDate = document.getElementById("ordDate").value.trim();
   const location = document.getElementById("ordLoc").value.trim();
-  if (!orderDate || !location) {
+  if (!orderDate || !location || !val32("ordArrival")) {
     msg.innerHTML = '<div class="msg err">Заполните дату/сбор и заказчика</div>';
     return;
   }
 
+  if (!confirm(previewOrder32()+"\n\nОтправить наряд?")) return;
   btn.disabled = true;
   msg.innerHTML = '<div class="msg ok">Отправка наряда бригаде...</div>';
 
@@ -740,7 +760,8 @@ async function sendOrder() {
       crew: crew,
       employees: crew,
       employee: crew.join(", "),
-      orderDate: orderDate,
+      orderDate: orderDate.split("-").reverse().join("."),
+      departureDate: orderDate, arrivalTime: val32("ordArrival"), gathering: val32("ordGather"), deliveryTarget: val32("ordTarget"),
       location: location,
       mapUrl: document.getElementById("ordMap").value.trim(),
       contact: document.getElementById("ordContact").value.trim(),
@@ -754,7 +775,7 @@ async function sendOrder() {
       msg.innerHTML = `<div class="msg ok">✅ Наряд отправлен! (${r.delivery || "Готово"})</div>`;
       state.selectedCrew = [];
       buildCrewGrid();
-      ["ordDate","ordLoc","ordMap","ordContact","ordEquip","ordTask","ordMgr","ordKm"].forEach(id => document.getElementById(id).value = "");
+      ["ordDate","ordArrival","ordGather","ordPaste","ordLoc","ordMap","ordContact","ordEquip","ordTask","ordMgr","ordKm"].forEach(id => document.getElementById(id).value = "");
       await loadData();
     } else {
       msg.innerHTML = `<div class="msg err">${r.message || "Ошибка отправки"}</div>`;
@@ -769,7 +790,7 @@ async function loadData() {
   try {
     const r = await api({ action: "get_data", pin: state.pin });
     if (r.status === "ok") {
-      state.serverV31 = r.apiVersion === 31;
+      state.serverV31 = r.apiVersion === 32;
       state.trips = r.trips || [];
       state.orders = r.orders || [];
       renderOrders();
@@ -812,6 +833,7 @@ function renderOrders() {
         <span class="badge">${formatOrderDate(o.orderDate)}</span>
       </div>
       <div class="ord-row">👷 Бригада: <b>${o.crew}</b></div>
+      ${o.arrivalTime ? `<div class="ord-row">Прибытие: ${o.arrivalTime} МСК</div>` : ""}
       ${o.equipment ? `<div class="ord-row">🚛 Техника: <b>${o.equipment}</b></div>` : ""}
       ${o.task ? `<div class="ord-row">🔧 Задача: ${o.task}</div>` : ""}
       ${o.contact ? `<div class="ord-row">📞 Контакт: <b>${o.contact}</b></div>` : ""}
