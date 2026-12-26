@@ -74,15 +74,16 @@ input[type=date],input[type=time]{color-scheme:dark} input::-webkit-calendar-pic
 body{background-image:linear-gradient(#292d32bb,#292d32ee),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 800'%3E%3Ccircle cx='365' cy='140' r='65' fill='%23ff7900'/%3E%3Cpath d='M0 380L150 100 245 280 340 180 500 420V800H0Z' fill='%23565b61'/%3E%3Cpath d='M0 470L190 260 340 440 500 310V800H0Z' fill='%233c4147'/%3E%3Cpath d='M90 510h180l45 45h55v65H70v-65z' fill='%2322262b'/%3E%3Ccircle cx='135' cy='620' r='30' fill='%23191c20'/%3E%3Ccircle cx='310' cy='620' r='30' fill='%23191c20'/%3E%3C/svg%3E");background-size:cover;background-attachment:fixed}
 .card,.hdr,.stat{background-color:#353a40ed} #orderPreview{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:var(--inp);border-radius:10px;margin:10px 0}
 
-/* v32 mobile: landscape is inside the form, not outside the viewport. */
+/* v33 mobile: landscape is inside the form, not outside the viewport. */
 body{background-image:none;background-color:#292D32}
-#formCard,#orderSection>.card{background-color:#303840;background-image:linear-gradient(rgba(22,28,34,.32),rgba(22,28,34,.42)),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgOTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMzYzZTQ3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjAyNjJkIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InN1biI+PHN0b3Agc3RvcC1jb2xvcj0iI2U0YTE2YiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2I2NmI0MiIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyb2NrIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM2OTc0N2QiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMDM5NDIiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0idXJsKCNza3kpIi8+PGNpcmNsZSBjeD0iNDYwIiBjeT0iMTcwIiByPSI3MiIgZmlsbD0idXJsKCNzdW4pIiBvcGFjaXR5PSIuNzUiLz48cGF0aCBkPSJNMCAzNjUgNzAgMjg1IDExMCAzMTAgMjA1IDE0NiAyNDcgMTk4IDI3MyAxODUgMzUxIDI5OCA0MDIgMjM4IDQ2NSAzMTAgNTEwIDI2MCA2MDAgMzU1VjkwMEgwWiIgZmlsbD0idXJsKCNyb2NrKSIvPjxwYXRoIGQ9Ik0xMTAgMzEwIDIwNSAxNDYgMjQ3IDE5OCAyNzMgMTg1IDM1MSAyOTggMjc2IDIzNSAyNTQgMjQ3IDIwNSAxOTEgMTgzIDI0NiAxNjIgMjQwWiIgZmlsbD0iI2EyYTlhZCIgb3BhY2l0eT0iLjQ4Ii8+PHBhdGggZD0iTTIwNSAxNDYgMTgzIDI0NiAxNjAgMzAwIDEzMCAzNTAgMjM3IDMwOCAyNTQgMjQ3IDIwNSAxOTFaIiBmaWxsPSIjNDI0ZDU3Ii8+PHBhdGggZD0iTTAgNDUwIDExMCAzNTUgMTU1IDM4NSAyMzUgMzAwIDMwMCAzNzAgMzkwIDMzMCA0NzAgMzkwIDYwMCAzMDVWOTAwSDBaIiBmaWxsPSIjM2I0NjUwIi8+PHBhdGggZD0iTTAgNTMwIDEyNSA0NjAgMjIwIDUwMCAzNDAgNDEwIDQ2MCA0NjUgNjAwIDQyMFY5MDBIMFoiIGZpbGw9IiMyOTMzM2MiLz48cGF0aCBkPSJNNjAwIDU2MFEzOTAgNTEwIDMxMCA2MTBUMCA4MDBWOTAwSDYwMFoiIGZpbGw9IiM0MjQ3NGIiLz48cGF0aCBkPSJNNjAwIDU2NVEzOTAgNTE1IDMxNSA2MTVUMCA4MTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzc3N2I3YiIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIuNSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MCA1NzApIj48ZWxsaXBzZSBjeD0iMTUwIiBjeT0iMTQ1IiByeD0iMTQ1IiByeT0iMTciIGZpbGw9IiMxNjFiMjAiIG9wYWNpdHk9Ii43Ii8+PHBhdGggZD0iTTEyIDE4SDE3MFYxMTRIMTJaIiBmaWxsPSIjNjI2YjcyIiBzdHJva2U9IiMyMjJhMzAiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMCAyN0gxNjJWMTAxSDIwWiIgZmlsbD0iIzUwNWE2MiIvPjxwYXRoIGQ9Ik0xNzUgNDBIMjI1TDI1NSA3OFYxMTVIMTc1WiIgZmlsbD0iIzg1OGM5MCIgc3Ryb2tlPSIjMjQyYjMxIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTg0IDQ4SDIxOUwyNDIgNzdIMTg0WiIgZmlsbD0iIzI4Mzk0MyIvPjxwYXRoIGQ9Ik0xODUgODJIMjQ2VjExMEgxODVaIiBmaWxsPSIjNmM3NDdhIi8+PHBhdGggZD0iTTUgMTE0SDI2MFYxMjZINVoiIGZpbGw9IiMyMDI2MmMiLz48cGF0aCBkPSJNMjQ3IDk5SDI1N1YxMDdIMjQ3WiIgZmlsbD0iI2Q5Yjg4YiIvPjxnIGZpbGw9IiMxODFlMjMiIHN0cm9rZT0iIzQxNGE1MSIgc3Ryb2tlLXdpZHRoPSIzIj48Y2lyY2xlIGN4PSI0OSIgY3k9IjEyNyIgcj0iMjEiLz48Y2lyY2xlIGN4PSIxNDkiIGN5PSIxMjciIHI9IjIxIi8+PGNpcmNsZSBjeD0iMjIyIiBjeT0iMTI3IiByPSIyMSIvPjwvZz48ZyBmaWxsPSIjNzc3Zjg1Ij48Y2lyY2xlIGN4PSI0OSIgY3k9IjEyNyIgcj0iOSIvPjxjaXJjbGUgY3g9IjE0OSIgY3k9IjEyNyIgcj0iOSIvPjxjaXJjbGUgY3g9IjIyMiIgY3k9IjEyNyIgcj0iOSIvPjwvZz48L2c+PC9zdmc+");background-size:100% auto,100% auto;background-repeat:repeat-y;background-position:center top;}
+#formCard,#orderSection>.card{background-color:#303840;background-image:linear-gradient(rgba(22,28,34,.32),rgba(22,28,34,.42)),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgOTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InMiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzc4ODE4YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI5MzQzYiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjcykiIGQ9Ik0wIDBINjAwVjkwMEgwWiIvPjxjaXJjbGUgY3g9IjQxMCIgY3k9IjE4MCIgcj0iODMiIGZpbGw9IiNiNTRiMzIiLz48cGF0aCBmaWxsPSIjYTJhNWEzIiBkPSJNMCA0NDBMOTUgMzQwIDE0NSAzNTUgMzAwIDE1MCA0NDAgMzU1IDQ5MCAzMzAgNjAwIDQzMFY5MDBIMFoiLz48cGF0aCBmaWxsPSIjZDFkMGM4IiBkPSJNMjA1IDI3NUwzMDAgMTUwIDM5MCAyODIgMzQwIDI1NSAzMjAgMjcwIDI5MyAyNDIgMjY1IDI2NSAyNDUgMjUwWiIvPjxwYXRoIGZpbGw9IiM1MTVlNjUiIGQ9Ik0wIDQ4NUw5MCAzNjUgMTY1IDQyMCAyNDUgMzUwIDM2MCA0OTUgNDcwIDM5MCA2MDAgNDcwVjkwMEgwWiIvPjxwYXRoIGZpbGw9IiNjMGMzYmMiIG9wYWNpdHk9Ii4zOCIgZD0iTTAgNDcwUTE1MCA0MjUgMzAwIDQ4MFQ2MDAgNDYwVjUxMFE0NTAgNTUwIDMwMCA1MTBUMCA1MjVaIi8+PHBhdGggZmlsbD0iIzMwM2I0MiIgZD0iTTAgNTgwTDExNSA0NjAgMjIwIDU3MCAzMTAgNTA1IDQ1MCA2MTAgNjAwIDQ4MFY5MDBIMFoiLz48cGF0aCBmaWxsPSIjMjAyYjMyIiBkPSJNMCA3MzBRMTEwIDYyMCAyNTAgNzMwVDYwMCA2NTBWOTAwSDBaIi8+PGcgc3Ryb2tlPSIjMWMyNzJkIiBzdHJva2Utd2lkdGg9IjYiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik00NSA5MDBRNjAgNzQwIDM4IDU5ME00NSA3MTBMMTIwIDY1ME00NSA3NTVMMCA2OTAiLz48cGF0aCBkPSJNNTQwIDkwMFE1MTAgNzMwIDU1MCA2MjBNNTMwIDc0MEw0NzAgNjkwIi8+PC9nPjwvc3ZnPg==");background-size:100% auto,100% auto;background-repeat:repeat-y;background-position:center top;}
 #formCard input,#formCard select,#formCard textarea,#orderSection input,#orderSection select,#orderSection textarea,#formCard .cnt-box,#formCard .chk,#orderSection .crew-item,#orderPreview{background-color:rgba(20,25,31,.69);border-color:#8b949e80;}
 #formCard .j-item{background-color:rgba(20,25,31,.72)}
 #formCard .lbl,#orderSection .lbl{color:#f1f3f5;text-shadow:0 1px 3px #10151a}
 #formCard input::placeholder,#orderSection input::placeholder,#orderSection textarea::placeholder{color:#c4cbd1}
 #formCard .chk.on,#orderSection .crew-item.selected{background-color:rgba(139,70,24,.65)}
 input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark}
+.pay-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff20}.pay-row strong{white-space:nowrap;color:#ffb16b}
 </style>
 </head>
 <body>
@@ -135,6 +136,7 @@ input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark}
       <div id="ordersList"></div>
     </div>
 
+    <div id="directorPayroll" class="card hid"><div class="card-h">Зарплата сотрудников</div><label class="lbl" for="payMonth">Месяц начисления</label><input type="month" id="payMonth" onchange="renderPayroll33()"><div id="payRows"></div><div class="card-h" style="margin-top:12px">Итого по сотрудникам <span id="payTotal">0 ₽</span></div><button type="button" class="btn-main" onclick="loadData()">Обновить</button></div>
     <div id="workSection">
       <div class="card" id="formCard">
         <div class="edit-banner hid" id="editBanner">
@@ -223,7 +225,7 @@ input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark}
           <div style="font-size:12px;color:#6EE7B7;margin-top:4px" id="calcSutText">Суточные: 0 ₽</div>
         </div>
 
-        <button class="btn-main" id="btnSave" onclick="saveTrip()">Сохранить и отправить</button>
+        <button class="btn-main" id="btnSave" onclick="saveTrip()">Сохранить отчёт</button>
         <button type="button" class="btn-cancel hid" id="btnCancelEdit" onclick="cancelEdit()">Отменить редактирование</button>
         <div id="saveMsg"></div>
       </div>
@@ -279,7 +281,7 @@ input[type=date],input[type=time],input[type=datetime-local]{color-scheme:dark}
       </div>
     </div>
   </div>
-  <div class="ver">Версия интерфейса: v32 (Graphite)</div>
+  <div class="ver">Версия интерфейса: v33 (Graphite)</div>
 </div>
 
 <script>
@@ -378,13 +380,16 @@ function setupRoleUI() {
 
   if (isDir) {
     document.getElementById("formCard").classList.add("hid");
+    document.getElementById("directorPayroll").classList.remove("hid");
+    document.getElementById("payMonth").value = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit"}).format(new Date());
+    setInterval(()=>{if(state.role==="director" && !document.hidden) loadData();},30000);
   }
 
   if (isAdmin || isDir) {
     document.getElementById("lblStatZp").textContent = "ЗП бригады (мес)";
     document.getElementById("lblStatSut").textContent = "Суточные бригады";
     const flt = document.getElementById("filterEmp");
-    flt.classList.remove("hid");
+    if (isAdmin) flt.classList.remove("hid");
     flt.innerHTML = '<option value="ALL">Все сотрудники</option>' + state.employees.map(e => `<option value="${e}">${e}</option>`).join("");
   }
 }
@@ -641,7 +646,7 @@ function cancelEdit() {
 
   document.getElementById("editBanner").classList.add("hid");
   document.getElementById("formTitle").textContent = "Новая запись о работе";
-  document.getElementById("btnSave").textContent = "Сохранить и отправить";
+  document.getElementById("btnSave").textContent = "Сохранить отчёт";
   document.getElementById("btnCancelEdit").classList.add("hid");
 
   document.getElementById("daysVal").textContent = "1";
@@ -673,7 +678,7 @@ async function saveTrip() {
   const emp = state.role === "admin" ? document.getElementById("empSelect").value : state.employee;
   const obj = document.getElementById("objInput").value.trim();
   const isEdit = Boolean(state.editingRecordId);
-  if (!state.serverV31) { msg.textContent = "Сначала обновите сервер Code.gs до v32. Сохранение временно заблокировано."; return; }
+  if (!state.serverV31) { msg.textContent = "Сначала обновите сервер Code.gs до v33. Сохранение временно заблокировано."; return; }
   if (document.getElementById("kmInput").value === "" || document.getElementById("driverKm").value === "" || calc.driverKm > calc.km * 2) { msg.textContent = "Укажите расстояние до объекта и личный пробег водителя (0 для пассажира, не более двойного расстояния)."; return; }
 
   btn.disabled = true;
@@ -730,7 +735,7 @@ async function sendOrder() {
   const btn = document.getElementById("btnSendOrder");
   const msg = document.getElementById("orderMsg");
 
-  if (!state.serverV31) {msg.textContent="Требуется сервер v32. Отправка заблокирована.";return;}
+  if (!state.serverV31) {msg.textContent="Требуется сервер v33. Отправка заблокирована.";return;}
   let crew = state.selectedCrew.slice();
   if (!crew.length) {
     document.querySelectorAll("#crewGrid .crew-item.selected").forEach(el => {
@@ -790,8 +795,10 @@ async function loadData() {
   try {
     const r = await api({ action: "get_data", pin: state.pin });
     if (r.status === "ok") {
-      state.serverV31 = r.apiVersion === 32;
+      state.serverV31 = r.apiVersion === 33;
       state.trips = r.trips || [];
+      if (state.role === "director" && Array.isArray(r.employees)) state.employees = r.employees;
+      renderPayroll33();
       state.orders = r.orders || [];
       renderOrders();
       renderTrips();
@@ -862,6 +869,15 @@ function fillFromOrder(idx) {
   document.getElementById("formCard").scrollIntoView({ behavior: "smooth" });
 }
 
+function renderPayroll33() {
+  if(state.role !== "director") return;
+  const month=document.getElementById("payMonth").value;
+  const sums=new Map(state.employees.map(n=>[n,0]));
+  for(const t of state.trips){const m=String(t.date).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/); if(!m || m[3]+"-"+m[2].padStart(2,"0")!==month) continue; if(t.employee) sums.set(t.employee,(sums.get(t.employee)||0)+(Number(t.totalZp)||0));}
+  const box=document.getElementById("payRows"); box.replaceChildren(); let total=0;
+  for(const [name,amount] of [...sums].sort((a,b)=>a[0].localeCompare(b[0],"ru"))){const row=document.createElement("div");row.className="pay-row";const n=document.createElement("span"),v=document.createElement("strong");n.textContent=name;v.textContent=amount.toLocaleString("ru-RU")+" ₽";row.append(n,v);box.append(row);total+=amount;}
+  document.getElementById("payTotal").textContent=total.toLocaleString("ru-RU")+" ₽";
+}
 function renderTrips() {
   const box = document.getElementById("tripsList");
   const flt = document.getElementById("filterEmp").value || "ALL";
